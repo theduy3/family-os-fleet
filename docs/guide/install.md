@@ -51,3 +51,17 @@ git pull && docker compose up -d --build
 ```
 
 FamilyOS writes a backup before any update that changes the database, and keeps people signed in.
+
+## Brand the instance
+
+Operators who run FamilyOS under their own name stamp a brand into the image
+at build time; the source stays generic. Each brand is a packet in
+`brands/<slug>/brand.json` (`name`, `letter`, optional icon colors); see
+`brands/README.md`. Build with:
+
+```bash
+docker compose build --build-arg BRAND=<slug> && docker compose up -d
+```
+
+The stamp sets the app name in every user-facing string, the web manifest and
+the page title, and replaces the logo with the brand's letter tile.
