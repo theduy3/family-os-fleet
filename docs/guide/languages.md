@@ -1,6 +1,6 @@
 # Languages
 
-English is built into FamilyOS. Every other language is a **language pack**: a folder of text files that you can add (or remove) without updating the app. Turkish is included. A string a pack does not translate shows in English, so a half-finished pack is still usable.
+English is built into kitty. Every other language is a **language pack**: a folder of text files that you can add (or remove) without updating the app. Turkish is included. A string a pack does not translate shows in English, so a half-finished pack is still usable.
 
 A language only chooses words. Dates, times, numbers and weeks follow your [region](region.md), which is a separate setting.
 
@@ -16,9 +16,9 @@ A language only chooses words. Dates, times, numbers and weeks follow your [regi
 **Settings → Family → Language & region** lists the **Available languages**: English is **Built in**, others are **Included** or **Installed**, each with how much of the app it translates. To add one, use **Add a language**:
 
 - **From a file.** Choose a pack as one `.json` file (see below).
-- **From an address.** Enter an `https` address that returns the pack as JSON and press **Install**. FamilyOS fetches it in the background (with the same protections as other outbound requests: https only, no private addresses, a size limit). You typed the address, so this is not a call you did not configure. The page says if it could not be fetched.
+- **From an address.** Enter an `https` address that returns the pack as JSON and press **Install**. kitty fetches it in the background (with the same protections as other outbound requests: https only, no private addresses, a size limit). You typed the address, so this is not a call you did not configure. The page says if it could not be fetched.
 
-Strings that cannot be used (unknown keys, mismatched `{{placeholders}}`, text longer than 4 KB) are skipped and counted on the page; the rest of the pack still works. A pack is checked against the features this FamilyOS has: one that leaves a feature out still installs (that feature shows in English, or in its own translation, and the pack's share goes down), and a pack's file for a feature you do not have is simply not used. A pack is limited to 2 MB, and up to 40 installed packs. Installing a pack with the code of an included one (for example `tr`) replaces it, so newer translations do not wait for an app release. Removing an installed pack (**Remove**, then confirm) brings the included one back. Without an included pack of that code, the family language falls back to English and people who used it follow the family language.
+Strings that cannot be used (unknown keys, mismatched `{{placeholders}}`, text longer than 4 KB) are skipped and counted on the page; the rest of the pack still works. A pack is checked against the features this kitty has: one that leaves a feature out still installs (that feature shows in English, or in its own translation, and the pack's share goes down), and a pack's file for a feature you do not have is simply not used. A pack is limited to 2 MB, and up to 40 installed packs. Installing a pack with the code of an included one (for example `tr`) replaces it, so newer translations do not wait for an app release. Removing an installed pack (**Remove**, then confirm) brings the included one back. Without an included pack of that code, the family language falls back to English and people who used it follow the family language.
 
 Installed packs are stored in `<data>/languages/<code>/` and are part of backups.
 
@@ -75,4 +75,4 @@ To install from a file or an address, put the whole pack in one JSON document:
 }
 ```
 
-To include a language with FamilyOS itself, send a pull request that adds `languages/<code>/` with `manifest.json` and `app.json`, and each feature's translation as `extensions/<id>/src/messages/<code>.json` next to its `en.json` (all must be complete; `lang:template` writes every file into the pack folder, so move the features' files over). There is no public directory of packs yet.
+To include a language with kitty itself, send a pull request that adds `languages/<code>/` with `manifest.json` and `app.json`, and each feature's translation as `extensions/<id>/src/messages/<code>.json` next to its `en.json` (all must be complete; `lang:template` writes every file into the pack folder, so move the features' files over). There is no public directory of packs yet.

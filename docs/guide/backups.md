@@ -1,6 +1,6 @@
 # Backups
 
-FamilyOS writes a backup every night (at 03:00 by default, `FAMOS_BACKUP_HOUR`) and keeps the last 7 nightly ones (`FAMOS_BACKUP_KEEP`). It also writes one before every update that changes the database (the last 5 of those are kept). Backups you start yourself are never deleted automatically.
+kitty writes a backup every night (at 03:00 by default, `FAMOS_BACKUP_HOUR`) and keeps the last 7 nightly ones (`FAMOS_BACKUP_KEEP`). It also writes one before every update that changes the database (the last 5 of those are kept). Backups you start yourself are never deleted automatically.
 
 The hour is the server's local time. In the container that is UTC unless you set `TZ` in `docker-compose.yml`.
 
@@ -11,7 +11,7 @@ A backup is a single `.tar` file in `/data/backups` with the database, all share
 A backup on the same disk does not survive a broken disk or a stolen server. Under **Settings → System → Backups** (admins) you can have every nightly backup sent to another place:
 
 1. **Lock the copies first.** Tap the row under **Locking the copies**; a panel, **Lock the copies**, walks you through it in steps. Nothing leaves the server until you choose.
-   - **Why lock the copies.** Before a copy leaves the server, FamilyOS locks it (this is called encryption, done with [age](https://age-encryption.org)). Only someone with the passphrase can open it: not the storage company, and not anyone who finds the file. Backups kept on the server itself stay as they are.
+   - **Why lock the copies.** Before a copy leaves the server, kitty locks it (this is called encryption, done with [age](https://age-encryption.org)). Only someone with the passphrase can open it: not the storage company, and not anyone who finds the file. Backups kept on the server itself stay as they are.
    - **Choose a passphrase.** A passphrase is a long password made of a few words; you will be asked for it when a backup is brought back, maybe years from now. At least 12 characters; you type it twice and tick **I have written the passphrase down**, then **Save passphrase**. The server keeps it (locked with the server's key file, see below) so that nightly backups run unattended. **Without this passphrase nobody can open the copies.** Write it down and keep it away from this server.
    - **Done.** The last step lists what you need to bring a backup back: a backup, the passphrase, and the server's key file.
 
@@ -20,14 +20,14 @@ A backup on the same disk does not survive a broken disk or a stolen server. Und
    - **Send without a lock.** Possible, but anyone who can read the storage can read your family's data. Only choose it for storage you fully control.
 2. **Add a copy.** Press **Add a copy** and pick the kind:
    - **S3 storage** (Amazon S3, Backblaze B2, Wasabi, MinIO, Cloudflare R2): **Server address**, **Region**, **Bucket**, an optional **Folder in the bucket**, **Access key ID** and **Secret access key**. Switch on **Address the bucket by path** for MinIO and R2. Big backups are uploaded in parts.
-   - **WebDAV:** the **Folder address** (for Nextcloud `https://cloud.example/remote.php/dav/files/<user>/FamilyOS`), your **User name** and an **App password** (Nextcloud: Settings, Security). Use the exact address the server answers on; redirects are not followed.
+   - **WebDAV:** the **Folder address** (for Nextcloud `https://cloud.example/remote.php/dav/files/<user>/kitty`), your **User name** and an **App password** (Nextcloud: Settings, Security). Use the exact address the server answers on; redirects are not followed.
 3. Press **Add**. Tap the copy to open it and press **Test connection**, then press **Back up now** at the top of the page. Each copy shows when it last received a copy, or why it did not. A failed upload is retried up to 5 times over about 6 hours. If the cause cannot get better by waiting (wrong password, no lock chosen), or the retries run out, admins get a notification.
 
-Under **Keep the last** each target keeps the last N copies (7 by default) and deletes older FamilyOS backups from that folder (never other files). Removing a target leaves the files it already received. To pause a target, switch off **Send backups here**.
+Under **Keep the last** each target keeps the last N copies (7 by default) and deletes older kitty backups from that folder (never other files). Removing a target leaves the files it already received. To pause a target, switch off **Send backups here**.
 
 ### The server's key file
 
-FamilyOS keeps a few passwords and keys for you (AI keys, the Telegram bot token, the mailbox password, the backup passphrase, calendar subscription addresses), locked with **the server's key file**: the file `secret` in the data folder, or `FAMOS_SECRET` if whoever installed FamilyOS set it. Backups leave this file out on purpose, so a stolen backup cannot open them. So keep a copy of it somewhere safe as well, away from the server:
+kitty keeps a few passwords and keys for you (AI keys, the Telegram bot token, the mailbox password, the backup passphrase, calendar subscription addresses), locked with **the server's key file**: the file `secret` in the data folder, or `FAMOS_SECRET` if whoever installed kitty set it. Backups leave this file out on purpose, so a stolen backup cannot open them. So keep a copy of it somewhere safe as well, away from the server:
 
 ```bash
 docker compose cp famos:/data/secret ./familyos-secret
@@ -53,13 +53,13 @@ docker compose run --rm famos restore /data/backups/<file>.tar
 docker compose start famos
 ```
 
-To restore a copy from elsewhere, put it into the volume first (`docker compose cp ./file.tar famos:/data/backups/`). Restoring never deletes the current data: it is moved aside as `famos.db.pre-restore-<time>`, `files.pre-restore-<time>` and, if the backup holds language or theme packs or extensions installed from a file, `languages.pre-restore-<time>`, `themes.pre-restore-<time>` and `extensions.pre-restore-<time>`. A backup from a newer FamilyOS is refused.
+To restore a copy from elsewhere, put it into the volume first (`docker compose cp ./file.tar famos:/data/backups/`). Restoring never deletes the current data: it is moved aside as `famos.db.pre-restore-<time>`, `files.pre-restore-<time>` and, if the backup holds language or theme packs or extensions installed from a file, `languages.pre-restore-<time>`, `themes.pre-restore-<time>` and `extensions.pre-restore-<time>`. A backup from a newer kitty is refused.
 
-Extensions installed from a file come back with the backup, and FamilyOS checks their signature again when it starts. A backup from an older FamilyOS that does not hold them still restores: an extension it says is installed but that this server has no package of is left out (Settings lists it with the reason), and everything else starts as usual. Install that extension again to bring it back; its data was kept.
+Extensions installed from a file come back with the backup, and kitty checks their signature again when it starts. A backup from an older kitty that does not hold them still restores: an extension it says is installed but that this server has no package of is left out (Settings lists it with the reason), and everything else starts as usual. Install that extension again to bring it back; its data was kept.
 
 ### Restoring an encrypted backup
 
-Encrypted copies are named `famos-<time>-<reason>.tar.age`. FamilyOS restores them directly. It asks for the passphrase, or reads it from `FAMOS_BACKUP_PASSPHRASE`:
+Encrypted copies are named `famos-<time>-<reason>.tar.age`. kitty restores them directly. It asks for the passphrase, or reads it from `FAMOS_BACKUP_PASSPHRASE`:
 
 ```bash
 docker compose run --rm -e FAMOS_BACKUP_PASSPHRASE='your passphrase' famos restore /data/backups/<file>.tar.age

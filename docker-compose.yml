@@ -1,4 +1,4 @@
-# FamilyOS — `docker compose up -d`, then open http://localhost:3000
+# kitty — `docker compose up -d`, then open http://localhost:3000
 services:
   famos:
     build:

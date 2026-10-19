@@ -1,6 +1,6 @@
 # Design system
 
-How FamilyOS looks and behaves: page templates, components, the rules for adding and editing, settings, type and tokens. Every page in the app and in extensions follows it. The default look is called **Ev Işığı** ("home light"): it treats the screen like a lit wall in the house, where idle things recede into the wall and whatever is active or needs someone becomes a bright card. It is calm enough to hang in a kitchen and clear enough for children. The look is a **style** (how Today and the family display are arranged, and the type) plus a **palette** (a theme pack of token values); see [architecture §6](../architecture.md#appearance-styles-and-palettes) and the [appearance guide](../guide/appearance.md).
+How kitty looks and behaves: page templates, components, the rules for adding and editing, settings, type and tokens. Every page in the app and in extensions follows it. The default look is called **Ev Işığı** ("home light"): it treats the screen like a lit wall in the house, where idle things recede into the wall and whatever is active or needs someone becomes a bright card. It is calm enough to hang in a kitchen and clear enough for children. The look is a **style** (how Today and the family display are arranged, and the type) plus a **palette** (a theme pack of token values); see [architecture §6](../architecture.md#appearance-styles-and-palettes) and the [appearance guide](../guide/appearance.md).
 
 ## 1. Principles
 
@@ -409,7 +409,7 @@ A group shows only the pages the person may open (`requires`); a person with no 
 
 ### 7.3 Settings shell
 
-- ≥ 1024: entering settings (from More, the person menu, a link) swaps the app sidebar for the **settings list**: `‹ Back to FamilyOS`, `Settings` 20/800, a search field (`/`), the four groups as nav rows (36 px, same style as the app sidebar), the person at the foot. The content column is the settings frame (`<Page template="settings">`, up to 60 rem, §3.2) with the page head (§3.5). Back returns to the page you came from (history), or Today.
+- ≥ 1024: entering settings (from More, the person menu, a link) swaps the app sidebar for the **settings list**: `‹ Back to kitty`, `Settings` 20/800, a search field (`/`), the four groups as nav rows (36 px, same style as the app sidebar), the person at the foot. The content column is the settings frame (`<Page template="settings">`, up to 60 rem, §3.2) with the page head (§3.5). Back returns to the page you came from (history), or Today.
 - < 1024: More is the settings root (§7.4); each group is a page of rows; each settings page has a Back button. The phone keeps the tab bar visible in settings (so the person can leave in one tap).
 - Search: filters the list rows (and, later, setting labels) as you type; Enter opens the first match. It is a list filter, not a full-text index; no new backend.
 

@@ -1,6 +1,6 @@
 # Using it offline
 
-In a shop with poor reception, or on a phone that dropped off Wi-Fi, the small everyday taps still work. FamilyOS keeps them on the device and sends them when the connection is back.
+In a shop with poor reception, or on a phone that dropped off Wi-Fi, the small everyday taps still work. kitty keeps them on the device and sends them when the connection is back.
 
 ## What works without a connection
 

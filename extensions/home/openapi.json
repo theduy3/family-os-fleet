@@ -1,7 +1,7 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "FamilyOS API: home",
+		"title": "kitty API: home",
 		"version": "v1",
 		"description": "Generated from route and action definitions. Do not edit."
 	},

@@ -166,7 +166,7 @@ const render = (example: (typeof EXAMPLES)[number]) =>
 /** The rules and examples; nothing of the family is in it. */
 export function understandSystem(): string {
 	return [
-		'A family member wrote the message below to the assistant of FamilyOS, a family organizer. Do not answer it: read it into one JSON object {"intent", "topics", "span", "people", "about"}.',
+		'A family member wrote the message below to the assistant of kitty, a family organizer. Do not answer it: read it into one JSON object {"intent", "topics", "span", "people", "about"}.',
 		`Rules:\n${RULES.map((rule) => `- ${rule}`).join('\n')}`,
 		`Examples:\n${EXAMPLES.map(render).join('\n')}`,
 	].join('\n\n');

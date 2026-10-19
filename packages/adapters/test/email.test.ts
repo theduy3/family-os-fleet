@@ -66,7 +66,7 @@ const input = {
 	username: 'inbox@family.example',
 	password: PASSWORD,
 	mailbox: 'INBOX',
-	processedFolder: 'FamilyOS',
+	processedFolder: 'kitty',
 	pollMinutes: 5,
 	enabled: true,
 };
@@ -165,11 +165,11 @@ describe('settings', () => {
 			enabled: true,
 			state: 'ok',
 			hasPassword: true,
-			processedFolder: 'FamilyOS',
+			processedFolder: 'kitty',
 		});
 		expect(JSON.stringify(result)).not.toContain(PASSWORD);
 		// The processed folder was created by the test.
-		expect(await names('FamilyOS')).toEqual([]);
+		expect(await names('kitty')).toEqual([]);
 		const stored = await db
 			.withTables<{ email_settings: { password: string } }>()
 			.selectFrom('email_settings')
@@ -235,7 +235,7 @@ describe('checking the mailbox', () => {
 			['map.png', 'image/png'],
 		]);
 		expect(await names('INBOX')).toEqual([]);
-		expect(await names('FamilyOS')).toEqual(['1.eml']);
+		expect(await names('kitty')).toEqual(['1.eml']);
 		expect(await email.settings()).toMatchObject({ processed: 1, state: 'ok', failed: 0 });
 	});
 
@@ -273,7 +273,7 @@ describe('checking the mailbox', () => {
 		expect(result).toMatchObject({ processed: 0, unknown: 2 });
 		expect(shared).toEqual([]);
 		expect(await names('INBOX')).toEqual(['1.eml', '2.eml']);
-		expect(await names('FamilyOS')).toEqual([]);
+		expect(await names('kitty')).toEqual([]);
 		expect((await email.settings()).unknownSenders).toBe(2);
 		// A second check does not count them again.
 		expect(await email.poll()).toMatchObject({ unknown: 0 });

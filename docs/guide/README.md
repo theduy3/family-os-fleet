@@ -1,9 +1,9 @@
-# FamilyOS user guide
+# kitty user guide
 
-For whoever runs FamilyOS at home. Start with the first page; the others can wait until you need them.
+For whoever runs kitty at home. Start with the first page; the others can wait until you need them.
 
 1. [Install](install.md): Docker, first setup, adding the family.
-2. [HTTPS and phones](https.md): reach FamilyOS from phones, install the app, share to it.
+2. [HTTPS and phones](https.md): reach kitty from phones, install the app, share to it.
 3. [Everyday use](everyday.md): Today, Quick add, the calendar, shopping and tasks.
 4. [Family members, roles and devices](members.md): add people, choose what each may do, and set up phones and tablets.
 5. [Backups](backups.md): what is backed up, copying backups away, restoring.

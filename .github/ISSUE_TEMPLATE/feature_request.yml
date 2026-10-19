@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something FamilyOS could do for a family.
+description: Suggest something kitty could do for a family.
 labels: ["enhancement"]
 body:
   - type: markdown
@@ -18,7 +18,7 @@ body:
     id: idea
     attributes:
       label: What you would like
-      description: How FamilyOS could help. Sketches and examples from other apps are welcome.
+      description: How kitty could help. Sketches and examples from other apps are welcome.
     validations:
       required: true
   - type: textarea

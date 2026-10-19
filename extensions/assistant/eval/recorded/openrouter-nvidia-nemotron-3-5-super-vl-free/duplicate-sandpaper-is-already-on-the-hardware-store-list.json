@@ -2,7 +2,7 @@
 	"case": "duplicate: sandpaper is already on the Hardware store list",
 	"model": "openrouter / nvidia/nemotron-3.5-super-vl:free",
 	"version": "assistant.understand/1",
-	"promptHash": "1190b8c92537d14f",
+	"promptHash": "d9886ce63574ae96",
 	"answers": [
 		{
 			"kind": "object",

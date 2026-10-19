@@ -95,7 +95,7 @@ export function loadedWeb(kernel: Kernel, packages: readonly WebPackage[] = []):
 export const OPENAPI_INFO = {
 	openapi: '3.1.0',
 	info: {
-		title: 'FamilyOS API',
+		title: 'kitty API',
 		version: 'v1',
 		description: 'Generated from route and action definitions. Do not edit.',
 	},

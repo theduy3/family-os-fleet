@@ -313,9 +313,7 @@ export function validateThemePack(input: unknown, options: ValidateOptions = {})
 		for (const issue of manifest.error.issues)
 			errors.push(`Invalid manifest (${issue.path.join('.') || 'manifest'}: ${issue.message})`);
 	} else if (options.appVersion && !satisfiesRange(options.appVersion, manifest.data.famos)) {
-		errors.push(
-			`The pack is made for FamilyOS ${manifest.data.famos}, this is ${options.appVersion}`,
-		);
+		errors.push(`The pack is made for kitty ${manifest.data.famos}, this is ${options.appVersion}`);
 	}
 
 	// Fonts: only WOFF2, each within its cap, and every family in the manifest has its files.

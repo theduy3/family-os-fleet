@@ -33,7 +33,7 @@
 	 * screen for the wall: open the address on it, type the code it shows, choose what it may show,
 	 * then wait until the screen has claimed the code, and only then say it is connected (the
 	 * display's pairing screen says the same steps from its side). A tablet or phone the
-	 * family shares: open FamilyOS on it, sign in once, make it a family device (the button itself
+	 * family shares: open kitty on it, sign in once, make it a family device (the button itself
 	 * when this browser is that device), done.
 	 */
 	type Kind = 'screen' | 'shared';

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# FamilyOS: one image for amd64 and arm64. Debian slim, not Alpine (native modules on Pi).
+# kitty: one image for amd64 and arm64. Debian slim, not Alpine (native modules on Pi).
 ARG NODE_VERSION=24
 
 # The build stage only makes architecture-independent output (the web app, the bundled server and

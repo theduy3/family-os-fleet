@@ -68,7 +68,7 @@ export async function startFamilyOS(options: {
 		child.stdout?.on('data', (d) => (output += d));
 		child.stderr?.on('data', (d) => (output += d));
 		for (let i = 0; i < 300; i++) {
-			if (child.exitCode !== null) throw new Error(`FamilyOS exited:\n${output}`);
+			if (child.exitCode !== null) throw new Error(`kitty exited:\n${output}`);
 			try {
 				if ((await fetch(`${url}/health`)).ok) return;
 			} catch {
@@ -76,7 +76,7 @@ export async function startFamilyOS(options: {
 			}
 			await new Promise((r) => setTimeout(r, 100));
 		}
-		throw new Error(`FamilyOS did not start:\n${output}`);
+		throw new Error(`kitty did not start:\n${output}`);
 	}
 	async function stop() {
 		// FAMOS_E2E_LOG=1 prints what the server logged, for finding why a test failed.

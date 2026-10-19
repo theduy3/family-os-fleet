@@ -6,19 +6,19 @@ People with the permission **Ask the assistant** can use it. Admins, members and
 
 ## What it can do
 
-- **Look things up** in the parts of FamilyOS you may see: the calendar, tasks, shopping lists and more.
+- **Look things up** in the parts of kitty you may see: the calendar, tasks, shopping lists and more.
 - **Find things by meaning** when Search is set up: "which paper is about the boiler warranty?" (see [Search](search.md)).
 - **Suggest changes**: "add milk and bread to the shopping list" creates a suggestion under the answer. Nothing changes until someone approves it.
 
 ## Questions
 
-When you ask what there is ("what is on this week?", "do I need to pick up Leo on Thursday?", "what is for dinner on Friday?", "is anything waiting for me?"), FamilyOS answers from the facts themselves:
+When you ask what there is ("what is on this week?", "do I need to pick up Leo on Thursday?", "what is for dinner on Friday?", "is anything waiting for me?"), kitty answers from the facts themselves:
 
 - The first line says what it understood: the parts it looked in, the people and the days, such as "Calendar · Leo · Thursday, 22 October". If that is not what you meant, ask again in other words.
-- Under it come the facts of each part, written by FamilyOS from what is there, with their notes (what to bring, where to pick someone up). When a part has nothing in those days, it says so and names the next thing: "Nothing this weekend; next: Saturday, 31 October, 19:00: Date night".
+- Under it come the facts of each part, written by kitty from what is there, with their notes (what to bring, where to pick someone up). When a part has nothing in those days, it says so and names the next thing: "Nothing this weekend; next: Saturday, 31 October, 19:00: Date night".
 - A question about dinner also shows the calendar of that day, so a dinner somewhere else is there even when the meal plan is empty.
 - A part that is not installed, closed to the assistant, or that you may not see gets a line saying so ("Pets: not installed here").
-- Above the facts, the assistant writes a sentence or two. FamilyOS checks them against the facts first: a date written as numbers, a weekday that does not fit its date, a day or a name that is not in the facts, or "nothing" said about something that is there, and the sentence is left out. The facts below it are always shown.
+- Above the facts, the assistant writes a sentence or two. kitty checks them against the facts first: a date written as numbers, a weekday that does not fit its date, a day or a name that is not in the facts, or "nothing" said about something that is there, and the sentence is left out. The facts below it are always shown.
 
 The sentence is written for the person asking, as their description in the family says: someone described as a young child ("6 years old") gets one short sentence. In [Telegram](telegram.md) the sentence is one line, and the facts follow as plain lines.
 
@@ -26,15 +26,15 @@ A question that names no part ("anything on Friday?") gets the calendar and the 
 
 When you ask it to change or remove something, it must name the item the way you did. If nothing on the calendar or the lists matches your words, it tells you it is not there instead of changing a similar item. You can also ask it to move a single date of a repeating event ("move this Sunday's planning to 18:00"): that date becomes its own event and the repeating series skips it. **Undo** puts it back.
 
-It reads weekdays from a calendar of the days around today in the family's time zone instead of working them out. When a weekday and a date you give do not match ("Wednesday 20 October" when the 20th is a Tuesday), FamilyOS itself checks your message for this before the assistant answers (in every installed language, with numeric dates read in your region's order), so the assistant says so and asks which one you mean. Its own answers are checked the same way: dates reach it with their weekday, and if it still writes a weekday that does not fit its date, FamilyOS puts in the right one. A date it writes as numbers ("2026-10-20") is written out in words in your date format ("Tuesday 20 October"), unless you wrote it that way yourself.
+It reads weekdays from a calendar of the days around today in the family's time zone instead of working them out. When a weekday and a date you give do not match ("Wednesday 20 October" when the 20th is a Tuesday), kitty itself checks your message for this before the assistant answers (in every installed language, with numeric dates read in your region's order), so the assistant says so and asks which one you mean. Its own answers are checked the same way: dates reach it with their weekday, and if it still writes a weekday that does not fit its date, kitty puts in the right one. A date it writes as numbers ("2026-10-20") is written out in words in your date format ("Tuesday 20 October"), unless you wrote it that way yourself.
 
-A weekday without a date ("remind me on Thursday", "what is on Saturday?") means the coming one. When it is today's own weekday, it means today while the time you mean is still ahead (or you give no time), and the same day next week once that time has passed. FamilyOS works the date out before the assistant answers, so the same words give the same date every time, and the assistant says which date it used. Say "next week" when you mean the later one.
+A weekday without a date ("remind me on Thursday", "what is on Saturday?") means the coming one. When it is today's own weekday, it means today while the time you mean is still ahead (or you give no time), and the same day next week once that time has passed. kitty works the date out before the assistant answers, so the same words give the same date every time, and the assistant says which date it used. Say "next week" when you mean the later one.
 
-"This week" runs from today to the last day of your week (the day your region starts the week on decides which). On that last day nothing of the week is left, so the assistant takes "this week" as the coming seven days, today included, and says so. "Next week" is always the whole week after this one, and "this weekend" on a Sunday means today. FamilyOS works these days out before the assistant answers, so the same words give the same days every time.
+"This week" runs from today to the last day of your week (the day your region starts the week on decides which). On that last day nothing of the week is left, so the assistant takes "this week" as the coming seven days, today included, and says so. "Next week" is always the whole week after this one, and "this weekend" on a Sunday means today. kitty works these days out before the assistant answers, so the same words give the same days every time.
 
 When you ask about a span ("this weekend", "this month") and nothing falls in it, the assistant says so. If it mentions other open things, it says that they fall outside that span. When the calendar or the household's dates have nothing in the span, the assistant is told what comes next, so it can say "nothing this weekend; the next is Date night on Saturday 24 October".
 
-An overview ("give me an overview of this week", "show me the open tasks") covers the whole family. The assistant narrows to one person only when you ask about whose things they are: "my calendar", "what do I have", "am I free" or "Noah's tasks". One person's tasks come with the tasks anyone may do, as their calendar comes with the family's events. When the assistant looks something up by name for one person and finds nothing, FamilyOS also shows it what other family members have under that name, so "when is the swimming?" is not answered with "nothing" because someone else swims.
+An overview ("give me an overview of this week", "show me the open tasks") covers the whole family. The assistant narrows to one person only when you ask about whose things they are: "my calendar", "what do I have", "am I free" or "Noah's tasks". One person's tasks come with the tasks anyone may do, as their calendar comes with the family's events. When the assistant looks something up by name for one person and finds nothing, kitty also shows it what other family members have under that name, so "when is the swimming?" is not answered with "nothing" because someone else swims.
 
 Examples to try:
 
@@ -47,7 +47,7 @@ Examples to try:
 
 The assistant sees only what the person asking may see, and only in the areas the family allows for AI (**Settings → AI → What the AI may read**). Areas that are off are never offered to it. An area set to **Local only** is available only when the model runs on your own network.
 
-When you ask about something none of its areas covers, for example your home after the Home extension was removed, the assistant says plainly that it cannot see anything about it in FamilyOS. FamilyOS tells it which areas are not here and why (not installed, turned off, or closed to the AI), so it can say "Home is not installed here". It does not ask you for details it could not look up anyway.
+When you ask about something none of its areas covers, for example your home after the Home extension was removed, the assistant says plainly that it cannot see anything about it in kitty. kitty tells it which areas are not here and why (not installed, turned off, or closed to the AI), so it can say "Home is not installed here". It does not ask you for details it could not look up anyway.
 
 It is told people's names and descriptions only when **Send names and descriptions** is on in Settings → AI. Otherwise it cannot refer to anyone by name.
 
@@ -84,7 +84,7 @@ Answers are plain text. Paths inside the app, such as `/calendar`, become links;
 
 ## If you have your own agent
 
-Members who already use a personal AI agent can connect it to FamilyOS instead. It sees the same things and its changes are suggestions in the same way. See [Bring your own agent](mcp.md).
+Members who already use a personal AI agent can connect it to kitty instead. It sees the same things and its changes are suggestions in the same way. See [Bring your own agent](mcp.md).
 
 ## Turning it off
 

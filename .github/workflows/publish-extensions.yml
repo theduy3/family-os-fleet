@@ -73,7 +73,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --title "$TITLE" --notes "Extension packages of $TITLE, signed by the FamilyOS release key."
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --title "$TITLE" --notes "Extension packages of $TITLE, signed by the kitty release key."
           gh release upload "$TAG" famext/*.famext --clobber
 
       - id: pages

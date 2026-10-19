@@ -44,7 +44,7 @@
 	let username = $state('');
 	let password = $state('');
 	let mailbox = $state('INBOX');
-	let processedFolder = $state('FamilyOS');
+	let processedFolder = $state('kitty');
 	let pollMinutes = $state(5);
 	let enabled = $state(true);
 	let formLoaded = false;

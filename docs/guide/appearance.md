@@ -1,8 +1,8 @@
 # Appearance
 
-How FamilyOS looks is two choices: a **style** and a **theme** (the colors).
+How kitty looks is two choices: a **style** and a **theme** (the colors).
 
-- The **style** decides how **Today** and the **family displays** are arranged, and the type everywhere: the size of page titles, the faces of the clock and the big numbers, the date line. There are three: **Broadsheet**, **Lanes** and **Wall**. Styles come with FamilyOS; you cannot install one.
+- The **style** decides how **Today** and the **family displays** are arranged, and the type everywhere: the size of page titles, the faces of the clock and the big numbers, the date line. There are three: **Broadsheet**, **Lanes** and **Wall**. Styles come with kitty; you cannot install one.
 - The **theme** is the palette: colors, the rounding of corners and the typefaces it prefers. Six themes are included, and you can add more (below).
 
 Any style works with any theme. Light, dark or "follow my device" is a third, separate choice that each device makes for itself; every theme has a day and a night look. Family displays follow the sun.
@@ -30,7 +30,7 @@ On a phone every style stacks into one column and nothing scrolls sideways; Lane
 
 ## Choosing
 
-**Settings → You → Appearance** shows the **Style** first, as three live pictures of Today on a made-up day in the colors you use, then the **Colors**: day or night on this device, a sample of the real parts of FamilyOS, and every theme as a small picture (day colors next to night colors). What you use on this device is marked **In use**.
+**Settings → You → Appearance** shows the **Style** first, as three live pictures of Today on a made-up day in the colors you use, then the **Colors**: day or night on this device, a sample of the real parts of kitty, and every theme as a small picture (day colors next to night colors). What you use on this device is marked **In use**.
 
 - **For yourself:** **Use for me** on a style or a theme. It follows you to every device you sign in on. **Use the family style** (shown while you have your own) takes it back.
 - **For the family:** **Settings → Family → Family look** (admins, and anyone allowed to change family settings). **Family style** and **Make family default** on a theme set what everyone sees who has not chosen their own, and the sign-in page.
@@ -67,7 +67,7 @@ Trying is only on this screen and only for now: it also ends when you sign out, 
 On **Settings → Family → Family look**, with **Add a theme** (family settings permission required):
 
 - **From a file.** Choose a theme pack as one `.json` file (see below).
-- **From an address.** Enter an `https` address that returns the pack as JSON. FamilyOS fetches it in the background with the same protections as other outbound requests (https only, no private addresses, a size limit). You typed the address, so this is not a call you did not configure.
+- **From an address.** Enter an `https` address that returns the pack as JSON. kitty fetches it in the background with the same protections as other outbound requests (https only, no private addresses, a size limit). You typed the address, so this is not a call you did not configure.
 
 A pack that is not valid is refused, and the page lists why, for example `Contrast: ink on wall (day) is 1.6:1, needs 4.5:1`. Installing a pack with the id of an included theme replaces it; removing it brings the included one back. People and displays that used a removed theme fall back to the family default. Installed packs are stored in `<data>/themes/<id>/` and are part of [backups](backups.md).
 
@@ -171,7 +171,7 @@ Pairs you did not touch keep what Ev Işığı gives them. State colors work bes
 
 ### Fonts
 
-FamilyOS bundles four families and serves them from its own address; nothing loads from another server. Each ships only its latin and latin-ext subsets (Turkish and the other latin-script languages included); text in other scripts uses the device's fonts.
+kitty bundles four families and serves them from its own address; nothing loads from another server. Each ships only its latin and latin-ext subsets (Turkish and the other latin-script languages included); text in other scripts uses the device's fonts.
 
 | Family | Name in `tokens.json` | Weights | Licence | Package |
 |---|---|---|---|---|
@@ -188,7 +188,7 @@ Ship a font as a `.woff2` file of at most 400 KB (eight files, 1.5 MB for the wh
 "fonts": { "My Sans": [{ "file": "my-sans.woff2", "weight": "100 900" }] }
 ```
 
-then set `"font": "My Sans"` (or `font-display`, `font-serif`) in `tokens.json`. Fonts are served from your own FamilyOS, never from another server. Only WOFF2 is accepted. Check the font's license allows it.
+then set `"font": "My Sans"` (or `font-display`, `font-serif`) in `tokens.json`. Fonts are served from your own kitty, never from another server. Only WOFF2 is accepted. Check the font's license allows it.
 
 ### Checking and installing
 

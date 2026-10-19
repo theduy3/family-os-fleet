@@ -29,7 +29,7 @@ test('on a browser that is not a family device there are no profiles and a PIN n
 	const stranger = await context.newPage();
 	await stranger.goto('/login');
 	await expect(stranger.getByLabel('Email', { exact: true })).toBeVisible();
-	await expect(stranger.getByRole('heading', { name: "Who's using FamilyOS?" })).toHaveCount(0);
+	await expect(stranger.getByRole('heading', { name: "Who's using kitty?" })).toHaveCount(0);
 	await expect(stranger.getByRole('button', { name: 'Elif' })).toHaveCount(0);
 	await expect(stranger.getByText('Elif')).toHaveCount(0);
 
@@ -113,7 +113,7 @@ test('a supervised member signs in with a PIN on a family device; changes wait f
 
 	// The profile picker shows only PIN profiles; the keypad signs Elif in.
 	await tablet.goto('/login');
-	await expect(tablet.getByRole('heading', { name: "Who's using FamilyOS?" })).toBeVisible();
+	await expect(tablet.getByRole('heading', { name: "Who's using kitty?" })).toBeVisible();
 	await expect(tablet.getByRole('button', { name: /Deniz/ })).toHaveCount(0);
 	await tablet.getByRole('button', { name: 'Elif' }).click();
 	for (const digit of '2468')

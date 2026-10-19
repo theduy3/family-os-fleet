@@ -35,7 +35,7 @@ import { switchItem, switchJob } from './switch.ts';
 import { getEntities, getPersons, getValues } from './values.ts';
 
 /**
- * Home Assistant extension: the family's smart home, shown in FamilyOS. It connects with an
+ * Home Assistant extension: the family's smart home, shown in kitty. It connects with an
  * address and a long-lived access token (sealed) and reads what the family chose to show. It
  * switches only the items the family allowed, for the people allowed to, and only through the
  * services of `CONTROLS`; displays and the AI never switch anything. Who is home is shown only as

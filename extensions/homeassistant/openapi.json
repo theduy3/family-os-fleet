@@ -1,7 +1,7 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "FamilyOS API: homeassistant",
+		"title": "kitty API: homeassistant",
 		"version": "v1",
 		"description": "Generated from route and action definitions. Do not edit."
 	},
@@ -5836,7 +5836,7 @@
 		"/api/v1/actions/homeassistant.setItemControl": {
 			"post": {
 				"operationId": "homeassistant.setItemControl",
-				"summary": "Choose whether a Home Assistant item can be switched from FamilyOS",
+				"summary": "Choose whether a Home Assistant item can be switched from kitty",
 				"tags": [
 					"actions",
 					"homeassistant"
@@ -7265,7 +7265,7 @@
 		"/api/v1/actions/homeassistant.setMySharing": {
 			"post": {
 				"operationId": "homeassistant.setMySharing",
-				"summary": "Choose what FamilyOS shows about where I am",
+				"summary": "Choose what kitty shows about where I am",
 				"tags": [
 					"actions",
 					"homeassistant"

@@ -2,7 +2,7 @@ import { createHash, createPublicKey, type KeyObject } from 'node:crypto';
 
 /**
  * A key whose signature this server accepts on an extension package. `official` is the
- * FamilyOS project's own release key. Other kinds (a community author, a family's own key) can be
+ * kitty project's own release key. Other kinds (a community author, a family's own key) can be
  * added later; each would come with its own consent on the install screen, which is why the kind
  * travels with the key.
  */

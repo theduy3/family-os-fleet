@@ -35,7 +35,7 @@ The **…** button on a note opens its actions:
 - **Pin** / **Unpin**: managers only.
 - **Take down**: tap, then tap again to confirm. The author or a manager can; the photo is deleted with it.
 
-A note whose last day has passed is hidden at once. FamilyOS deletes it, with its photo, 30 days later.
+A note whose last day has passed is hidden at once. kitty deletes it, with its photo, 30 days later.
 
 ## What the AI does here
 

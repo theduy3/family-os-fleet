@@ -62,7 +62,7 @@ export const CORE_CAPABILITIES = {
 		critical: true,
 	}),
 	/**
-	 * Create personal API tokens, so AI apps can use FamilyOS through MCP. Not for supervised
+	 * Create personal API tokens, so AI apps can use kitty through MCP. Not for supervised
 	 * members by default: a token lets an app the family never chose read all they can see and
 	 * send it to its own provider, outside the family's AI settings. An admin can still grant it.
 	 */

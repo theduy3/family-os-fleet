@@ -3,7 +3,7 @@
 		"openrouter-nvidia-nemotron-3-super-120b-a12b-free": {
 			"label": "openrouter / nvidia/nemotron-3-super-120b-a12b:free",
 			"version": "assistant.understand/1",
-			"promptHash": "1190b8c92537d14f",
+			"promptHash": "d9886ce63574ae96",
 			"date": "2026-10-18",
 			"cases": 33,
 			"passing": [
@@ -59,7 +59,7 @@
 		"openrouter-nvidia-nemotron-3-5-super-vl-free": {
 			"label": "openrouter / nvidia/nemotron-3.5-super-vl:free",
 			"version": "assistant.understand/1",
-			"promptHash": "1190b8c92537d14f",
+			"promptHash": "d9886ce63574ae96",
 			"date": "2026-10-18",
 			"cases": 33,
 			"passing": [

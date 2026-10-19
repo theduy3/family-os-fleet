@@ -22,9 +22,9 @@ import { CONNECTION_ID, type HomeAssistantTables, tables } from './store.ts';
 
 /**
  * The connection to the family's Home Assistant. An admin enters the address and a long-lived
- * access token; the token is sealed. FamilyOS reads with it (GET `/api/`, `/api/config`,
+ * access token; the token is sealed. kitty reads with it (GET `/api/`, `/api/config`,
  * `/api/states`), and switches with it only what the family allowed, through the services of
- * `CONTROLS`: a token cannot be limited in Home Assistant, so FamilyOS sends nothing else.
+ * `CONTROLS`: a token cannot be limited in Home Assistant, so kitty sends nothing else.
  */
 
 type Row = HomeAssistantTables['homeassistant_connection'];
@@ -136,7 +136,7 @@ export const checkJob = defineJob({
 });
 
 /**
- * Home Assistant refused the token while FamilyOS used it: the connection says so, as a check
+ * Home Assistant refused the token while kitty used it: the connection says so, as a check
  * would. Only when the connection is still the one the token came from (`stamp`).
  */
 export async function recordTokenRefused(ctx: ExtensionContext, stamp: number): Promise<void> {

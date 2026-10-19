@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in FamilyOS does not work as it should.
+description: Something in kitty does not work as it should.
 labels: ["bug"]
 body:
   - type: markdown
@@ -88,5 +88,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Relevant lines from `docker compose logs famos`, with secrets removed. FamilyOS never logs the contents of family documents.
+      description: Relevant lines from `docker compose logs famos`, with secrets removed. kitty never logs the contents of family documents.
       render: text

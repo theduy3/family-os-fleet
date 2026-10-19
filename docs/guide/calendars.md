@@ -1,6 +1,6 @@
 # Calendars
 
-FamilyOS can show your family calendar in the calendar app on your phone, and can show other calendars (school, holidays, Google, iCloud) inside FamilyOS. Both are read-only: you change events in FamilyOS (see [Everyday use](everyday.md)), or in the original calendar.
+kitty can show your family calendar in the calendar app on your phone, and can show other calendars (school, holidays, Google, iCloud) inside kitty. Both are read-only: you change events in kitty (see [Everyday use](everyday.md)), or in the original calendar.
 
 ## The calendar on your phone
 
@@ -31,15 +31,15 @@ Open **Settings → Family → Calendars & tags** (you need the permission to ma
 - **Google Calendar:** on a computer open the calendar's settings, then **Integrate calendar**, and copy the **Secret address in iCal format**.
 - **iCloud:** in the Calendar app share the calendar and turn on **Public Calendar**, then copy the link.
 
-Enter a **Name** and the **Calendar address**, choose a **Colour** and, if you like, **Whose is it?** (**Whole family**, the first choice, until you pick someone), then press **Add subscription**. Addresses from Google and iCloud are secret; FamilyOS keeps them encrypted and never shows them again.
+Enter a **Name** and the **Calendar address**, choose a **Colour** and, if you like, **Whose is it?** (**Whole family**, the first choice, until you pick someone), then press **Add subscription**. Addresses from Google and iCloud are secret; kitty keeps them encrypted and never shows them again.
 
-Subscribed events appear in FamilyOS in the color you chose and cannot be edited. Press **Edit** on a subscription to rename it, change the color, the people or the options, or give it a new address (leave **New calendar address (optional)** empty to keep the current one). FamilyOS fetches the calendar again every 6 hours; **Refresh now** does it immediately. If a calendar cannot be reached, the events from before stay and the reason is shown on the subscription. If it says the address cannot be used, press **Edit** and enter the calendar address again.
+Subscribed events appear in kitty in the color you chose and cannot be edited. Press **Edit** on a subscription to rename it, change the color, the people or the options, or give it a new address (leave **New calendar address (optional)** empty to keep the current one). kitty fetches the calendar again every 6 hours; **Refresh now** does it immediately. If a calendar cannot be reached, the events from before stay and the reason is shown on the subscription. If it says the address cannot be used, press **Edit** and enter the calendar address again.
 
 **Remind about its events** sends the usual reminders for that calendar's events. Leave it off for calendars you only want to look at.
 
-**Calendar on my home network** is for a calendar inside your own network, such as on a NAS. Normally FamilyOS refuses addresses that point into private networks, so that an address cannot be used to reach other devices at home. Leave this off for anything on the internet.
+**Calendar on my home network** is for a calendar inside your own network, such as on a NAS. Normally kitty refuses addresses that point into private networks, so that an address cannot be used to reach other devices at home. Leave this off for anything on the internet.
 
-Press **Remove** (twice) to delete a subscription. Its events disappear from FamilyOS.
+Press **Remove** (twice) to delete a subscription. Its events disappear from kitty.
 
 ## Tags
 

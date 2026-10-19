@@ -152,7 +152,7 @@ describe('why a suggestion was left out', () => {
 			},
 		});
 		mara = await k.member('admin', 'Mara Novak');
-		// Found in use: "2 left out" with "not found in FamilyOS" while Home had been removed.
+		// Found in use: "2 left out" with "not found in kitty" while Home had been removed.
 		k.llm.respond(
 			understood([
 				mention('records.duty', {

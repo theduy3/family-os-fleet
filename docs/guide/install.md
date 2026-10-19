@@ -1,6 +1,6 @@
 # Install
 
-FamilyOS runs as one Docker container. A Raspberry Pi 4 is enough.
+kitty runs as one Docker container. A Raspberry Pi 4 is enough.
 
 ## Start it
 
@@ -40,7 +40,7 @@ Settings that are not in the app are environment variables. The table is in the 
 
 Open **Settings → Family → Members** and add each person with a role. **Admin** can do everything, **Member** is for adults, **Supervised** is for children and anyone whose changes should be checked, **Guest** can only look. Who can do what, how people sign in and how to set up the kitchen tablet is on [Family members, roles and devices](members.md).
 
-## Choose what FamilyOS does
+## Choose what kitty does
 
 A new family starts with the calendar, lists, Quick add, the assistant, the board, chores, records, and photos & weather. **Settings → Family → Extensions** installs the others (the kitchen, pets, vehicles, home) and switches any of them off for everyone. See [Extensions](extensions.md).
 
@@ -50,4 +50,4 @@ A new family starts with the calendar, lists, Quick add, the assistant, the boar
 git pull && docker compose up -d --build
 ```
 
-FamilyOS writes a backup before any update that changes the database, and keeps people signed in.
+kitty writes a backup before any update that changes the database, and keeps people signed in.

@@ -213,7 +213,7 @@ export function createGuardedHttp(options: GuardedHttpOptions = {}): ExternalHtt
 		const url = normalizeUrl(request.url, allowLocal);
 		if (!url) throw new ExternalHttpError('bad_url', 'Only https: and webcal: addresses');
 		const headers: Record<string, string> = {
-			'user-agent': 'FamilyOS',
+			'user-agent': 'kitty',
 			accept,
 			'accept-encoding': 'gzip, deflate, br',
 		};

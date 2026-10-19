@@ -44,7 +44,7 @@ describe('areas that are not here', () => {
 		loopTurns(k.llm, [{ text: 'Home is not installed here.' }]);
 		const system = await ask('Where do we keep the flat papers, and what is due this month?');
 		expect(system).toContain(
-			'Not here: areas of FamilyOS you cannot look into (worked out by FamilyOS, true):\n- Home (not installed here): The household',
+			'Not here: areas of kitty you cannot look into (worked out by kitty, true):\n- Home (not installed here): The household',
 		);
 		expect(system).toContain('name that area and say why you cannot see it');
 	});

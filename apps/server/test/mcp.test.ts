@@ -835,7 +835,7 @@ describe('protocol', () => {
 		await client.connect(transport);
 		const tools = await client.listTools();
 		expect(tools.tools.map((t) => t.name)).toContain('calendar_findEvents');
-		expect(client.getServerVersion()?.name).toBe('FamilyOS');
+		expect(client.getServerVersion()?.name).toBe('kitty');
 		expect(client.getInstructions()).toMatch(
 			/When this connection started it was \w+day, \d{4}-\d{2}-\d{2}/,
 		);
@@ -863,7 +863,7 @@ describe('protocol', () => {
 			},
 		});
 		expect(init.status).toBe(200);
-		expect(init.body.result.serverInfo.name).toBe('FamilyOS');
+		expect(init.body.result.serverInfo.name).toBe('kitty');
 		expect(init.headers.get('mcp-session-id')).toBeNull();
 		const get = await app.request(`${BASE}/mcp`, {
 			method: 'GET',

@@ -4,7 +4,7 @@ Guidance for AI coding agents (and humans) working in this repository.
 
 ## Project
 
-FamilyOS (FamOS) is a self-hosted, open-source, AI-assisted family organizer: shared calendar, tasks, shopping, and Quick add, which turns shared messages, photos and documents into draft cards that a human approves. It runs as a single Docker container on modest hardware such as a Raspberry Pi.
+kitty (FamOS) is a self-hosted, open-source, AI-assisted family organizer: shared calendar, tasks, shopping, and Quick add, which turns shared messages, photos and documents into draft cards that a human approves. It runs as a single Docker container on modest hardware such as a Raspberry Pi.
 
 It covers a shared calendar, tasks and shopping, chores and a kitchen, household records (vehicles, pets, the home), a family board, Today and wall displays, notifications, Telegram and email, an assistant and a door for the family's own AI agents (MCP), backups, and language and theme packs.
 

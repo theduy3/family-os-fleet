@@ -23,7 +23,7 @@ export class SchemaNewerThanCodeError extends Error {
 
 	constructor(scope: string, unknown: string[]) {
 		super(
-			`Database has migrations unknown to this version of FamilyOS (${scope}: ${unknown.join(', ')}). ` +
+			`Database has migrations unknown to this version of kitty (${scope}: ${unknown.join(', ')}). ` +
 				'It was created by a newer release. Install that release or restore an older backup.',
 		);
 		this.name = 'SchemaNewerThanCodeError';

@@ -97,7 +97,7 @@ export function leadSystem(input: Omit<LeadPromptInput, 'question' | 'facts'>): 
 		: 'a family member';
 	const n = input.budget.sentences;
 	return [
-		`You write the first words of an answer from FamilyOS, a family organizer, to a question of ${who}. Under your words the app shows the facts below in full; they are complete and true.`,
+		`You write the first words of an answer from kitty, a family organizer, to a question of ${who}. Under your words the app shows the facts below in full; they are complete and true.`,
 		`- Write at most ${n} sentence${n === 1 ? '' : 's'}${input.budget.words ? ` of at most ${input.budget.words} words` : ''} in ${input.language}${input.budget.young ? ', in simple words a young child understands' : ''}: what matters most for the question, from the facts only.`,
 		'- Name things by their titles and days the way the facts write them. Never write a date as numbers.',
 		'- Say that there is nothing only for a topic whose facts say so.',

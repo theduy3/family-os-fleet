@@ -39,7 +39,7 @@ export const switchItem = defineAction({
 	async run(uow, input) {
 		const row = await findItem(uow, input.id);
 		if (!mayControl(row))
-			throw new FamosError('forbidden', 'This item may not be switched from FamilyOS');
+			throw new FamosError('forbidden', 'This item may not be switched from kitty');
 		if (!serviceFor(row.entity_id, input.operation))
 			throw new FamosError('bad_request', 'That cannot be done to this item');
 		const memberId = uow.actor.kind === 'member' ? uow.actor.memberId : null;

@@ -240,7 +240,7 @@ test('a display only reads what it was granted: no actions, no other areas, no P
 	// The login page on the display offers neither profiles nor a keypad.
 	const login = await wall.newPage();
 	await login.goto('/login');
-	await expect(login.getByRole('heading', { name: "Who's using FamilyOS?" })).toHaveCount(0);
+	await expect(login.getByRole('heading', { name: "Who's using kitty?" })).toHaveCount(0);
 	await expect(login.getByRole('button', { name: 'Elif' })).toHaveCount(0);
 	await expect(login.getByRole('button', { name: '2', exact: true })).toHaveCount(0);
 	await wall.close();

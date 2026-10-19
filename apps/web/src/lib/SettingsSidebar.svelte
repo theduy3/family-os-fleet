@@ -9,7 +9,7 @@
 
 	/**
 	 * The settings list, on windows 1024 px wide and more: it
-	 * replaces the app sidebar while a settings page is open. Back to FamilyOS, the title, a search
+	 * replaces the app sidebar while a settings page is open. Back to kitty, the title, a search
 	 * that filters the rows (Enter opens the first match, "/" focuses it), the groups You, Family,
 	 * AI and System, and the person at the foot.
 	 */

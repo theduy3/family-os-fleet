@@ -130,7 +130,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The address the family reaches FamilyOS at, when the admin has set one */
+        /** The address the family reaches kitty at, when the admin has set one */
         get: operations["core.getFamilyAddress"];
         put?: never;
         post?: never;
@@ -7715,7 +7715,7 @@ export interface operations {
                     password?: string;
                     /** @default INBOX */
                     mailbox?: string;
-                    /** @default FamilyOS */
+                    /** @default kitty */
                     processedFolder?: string;
                     /** @default 5 */
                     pollMinutes?: number;

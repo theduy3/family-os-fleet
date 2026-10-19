@@ -91,9 +91,9 @@ export const LabelSchema = z.string().trim().min(1).max(40);
 export const ItemIdSchema = z.string().min(1).max(100);
 
 /**
- * What FamilyOS may ask Home Assistant to do, per domain: the only services it ever calls. The
+ * What kitty may ask Home Assistant to do, per domain: the only services it ever calls. The
  * address of a call is built from this table alone, never from what a request says, so nothing
- * else in Home Assistant can be reached through FamilyOS. Lights, switches, fans and helpers are
+ * else in Home Assistant can be reached through kitty. Lights, switches, fans and helpers are
  * on or off; covers open, close and stop; locks lock and unlock; scenes and scripts run.
  */
 export const CONTROLS = {
@@ -121,13 +121,13 @@ export const OperationSchema = z.enum(OPERATIONS);
 
 const domainOf = (entityId: string) => entityId.slice(0, entityId.indexOf('.'));
 
-/** The domain of an entity FamilyOS can switch, or null. */
+/** The domain of an entity kitty can switch, or null. */
 export function controlDomain(entityId: string): ControlDomain | null {
 	const domain = domainOf(entityId);
 	return Object.hasOwn(CONTROLS, domain) ? (domain as ControlDomain) : null;
 }
 
-/** What may be done to an entity, from the table; nothing for one FamilyOS cannot switch. */
+/** What may be done to an entity, from the table; nothing for one kitty cannot switch. */
 export function operationsOf(entityId: string): readonly Operation[] {
 	const domain = controlDomain(entityId);
 	return domain ? CONTROLS[domain] : [];
@@ -153,7 +153,7 @@ export const ItemSchema = z.object({
 	entityId: EntityIdSchema,
 	label: LabelSchema,
 	position: z.number().int().min(0),
-	/** The family allowed switching it from FamilyOS (for those who may switch). */
+	/** The family allowed switching it from kitty (for those who may switch). */
 	control: z.boolean(),
 	/** Ask before switching it. */
 	confirm: z.boolean(),
@@ -181,7 +181,7 @@ export const switchFailedPayload = z.object({ id: ItemIdSchema });
 /** Something was switched: the values are worth reading again. */
 export const valuesChangedPayload = z.object({ id: ItemIdSchema });
 
-/** The domains whose state words FamilyOS knows how to say. */
+/** The domains whose state words kitty knows how to say. */
 export const STATE_DOMAINS = ['lock', 'cover', 'climate'] as const;
 
 /**
@@ -230,7 +230,7 @@ export const EntitiesQuerySchema = z.object({ q: z.string().trim().max(80).optio
 
 export const EntitiesSchema = z.object({
 	entities: z.array(z.object({ entityId: EntityIdSchema, name: z.string(), value: ValueSchema })),
-	/** `too_many`: the home has more than FamilyOS reads at once; the picker takes a typed id. */
+	/** `too_many`: the home has more than kitty reads at once; the picker takes a typed id. */
 	status: z.enum(['ok', 'too_many', 'not_connected', 'unavailable']),
 });
 export type Entities = z.infer<typeof EntitiesSchema>;
@@ -239,7 +239,7 @@ export const itemsChangedPayload = z.object({});
 
 /**
  * Who is home. A Home Assistant person (`person.*`) is linked to a member by an admin; what
- * FamilyOS then shows about that member is theirs alone to choose. Nothing of a person is stored
+ * kitty then shows about that member is theirs alone to choose. Nothing of a person is stored
  * but the link and that choice: never a place, a coordinate or a time.
  */
 export const PERSON_ENTITY_PATTERN = /^person\.[a-z0-9_]+$/;

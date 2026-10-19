@@ -54,7 +54,7 @@ if (existsSync('extensions.json') && !version.includes('-')) {
 for (const [file, text] of changes) writeFileSync(file, text);
 git('add', ...changes.map(([file]) => file));
 git('commit', '-m', `chore(release): ${version}`);
-git('tag', '-a', `v${version}`, '-m', `FamilyOS ${version}`);
+git('tag', '-a', `v${version}`, '-m', `kitty ${version}`);
 console.log(`Tagged v${version}. Check the notes, then push:\n`);
 console.log(execFileSync('node', ['scripts/release-notes.mjs', version], { encoding: 'utf8' }));
 console.log('  git push origin main --follow-tags');

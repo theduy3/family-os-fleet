@@ -2,7 +2,7 @@
 	"case": "tick off: \"the bananas\" on a long list",
 	"model": "openrouter / nvidia/nemotron-3-super-120b-a12b:free",
 	"version": "assistant.understand/1",
-	"promptHash": "1190b8c92537d14f",
+	"promptHash": "d9886ce63574ae96",
 	"answers": [
 		{
 			"kind": "object",

@@ -10,7 +10,7 @@ Search needs one extra model, an **embedding model**. An admin picks it in **Set
 - OpenAI: `text-embedding-3-small`.
 - Any other server that offers `/embeddings` in the OpenAI style.
 
-Search also needs **Use AI** to be on. Until a model is set, the search box is hidden and the assistant has no search tool; nothing else changes. When you set it, FamilyOS reads what is already there in the background; a big family may need a few minutes. If you change the model later, it reads everything again (the old results stop being used).
+Search also needs **Use AI** to be on. Until a model is set, the search box is hidden and the assistant has no search tool; nothing else changes. When you set it, kitty reads what is already there in the background; a big family may need a few minutes. If you change the model later, it reads everything again (the old results stop being used).
 
 ## What is searched
 

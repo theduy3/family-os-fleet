@@ -3,7 +3,7 @@ import { Temporal } from 'temporal-polyfill';
 import { z } from 'zod';
 
 /**
- * Time and recurrence for FamilyOS. Everything date-related goes through here:
+ * Time and recurrence for kitty. Everything date-related goes through here:
  * - instants are epoch milliseconds (UTC) with an IANA time zone alongside,
  * - all-day dates are `YYYY-MM-DD` strings and are never converted to instants,
  * - recurrence is stored as RFC 5545 RRULE text and expanded with rrule-temporal.

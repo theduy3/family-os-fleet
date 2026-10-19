@@ -16,7 +16,7 @@ export default defineConfig({
 	globalTeardown: './support/global-teardown.ts',
 	use: {
 		trace: 'retain-on-failure',
-		// A phone first: FamilyOS must work at ~400px (AGENTS.md).
+		// A phone first: kitty must work at ~400px (AGENTS.md).
 		...devices['Pixel 7'],
 	},
 });

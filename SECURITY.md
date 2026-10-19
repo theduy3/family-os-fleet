@@ -1,6 +1,6 @@
 # Security policy
 
-FamilyOS holds a family's calendar, messages, documents and the keys to their AI providers.
+kitty holds a family's calendar, messages, documents and the keys to their AI providers.
 Security reports are taken seriously and handled before anything else.
 
 ## Reporting a vulnerability
@@ -16,9 +16,9 @@ release a fix before you disclose the issue publicly.
 
 ## Supported versions
 
-FamilyOS is in beta (0.x). Security fixes go to `main` and into the next release; only the latest
+kitty is in beta (0.x). Security fixes go to `main` and into the next release; only the latest
 release is supported, so update to it. There are no back-ported fixes for older 0.x versions.
-FamilyOS has not had an independent security audit.
+kitty has not had an independent security audit.
 
 ## In scope
 
@@ -61,7 +61,7 @@ code it can trust:
   start, before any of its code runs. A file that is changed, added or replaced by a link after
   signing refuses the package. Archives are read with strict limits (20 MB compressed, 60 MB
   unpacked, 2000 files), regular files only, and no path that leaves the package.
-- **The only trust root is the FamilyOS project's release key** (id `3bab2b9c2b26fecd`), whose
+- **The only trust root is the kitty project's release key** (id `3bab2b9c2b26fecd`), whose
   private half exists only as a secret of the project's release workflow. There is no setting or
   environment variable that adds a key. Installing needs an admin who is signed in (never an API
   token, an agent or the AI).
@@ -76,9 +76,9 @@ code it can trust:
 ## Out of scope
 
 - Attacks that need an admin account or physical access to the server.
-- Running FamilyOS over plain HTTP on an untrusted network; use HTTPS (see the
+- Running kitty over plain HTTP on an untrusted network; use HTTPS (see the
   [guide](docs/guide/https.md)).
 - What a family chooses to send to a cloud AI provider; the provider's own handling of it.
 - Denial of service through large volumes of traffic.
-- Vulnerabilities in dependencies without a way to exploit them in FamilyOS (please still tell
+- Vulnerabilities in dependencies without a way to exploit them in kitty (please still tell
   us, through a normal issue, if an update is needed).

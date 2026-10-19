@@ -22,7 +22,7 @@ You can add, change or remove duties later on the home's page (see [What needs d
 
 On a home's page choose **Add thing** for an appliance or anything else worth keeping track of: a name ("Washing machine"), the **Room**, **Brand**, **Model**, **Serial number**, **Bought on** and **Warranty ends**.
 
-If you give a warranty end date, FamilyOS adds a **Warranty ends** reminder under **What needs doing** on the thing's page, 30 days ahead. Change the date and the reminder moves; clear it and the reminder goes. If you mark the reminder done and the warranty is extended later, give the new date and a new reminder appears. When you add a thing you can also tick usual upkeep under **What usually needs doing**: **Filter change** (suggested every six months) and **Service** (suggested every year), each with an interval you can change.
+If you give a warranty end date, kitty adds a **Warranty ends** reminder under **What needs doing** on the thing's page, 30 days ahead. Change the date and the reminder moves; clear it and the reminder goes. If you mark the reminder done and the warranty is extended later, give the new date and a new reminder appears. When you add a thing you can also tick usual upkeep under **What usually needs doing**: **Filter change** (suggested every six months) and **Service** (suggested every year), each with an interval you can change.
 
 ## Utilities and subscriptions
 

@@ -2,7 +2,7 @@ import createClient, { type Client } from 'openapi-fetch';
 import type { components, operations, paths } from './generated/schema.d.ts';
 
 /**
- * Typed client for the FamilyOS API. The only way the web app and extensions (and future clients)
+ * Typed client for the kitty API. The only way the web app and extensions (and future clients)
  * talk to the server. `paths` holds core's and the app's own routes, generated from
  * apps/server/openapi.json; each extension generates its own `paths` (its `./api` export) and
  * passes them as `Own`, so its client knows the host's routes and its own, nothing more.

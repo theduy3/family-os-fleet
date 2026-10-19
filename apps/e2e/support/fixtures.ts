@@ -16,7 +16,7 @@ const template = templateFromEnv();
 const prepared = new Set<string>();
 
 /**
- * Every test gets its own FamilyOS and its own fake model. By default the family is a copy of
+ * Every test gets its own kitty and its own fake model. By default the family is a copy of
  * the one global setup prepared (support/template.ts) and the browser starts signed in as the
  * admin; `test.use({ freshFamily: true })` gives an empty data directory and a browser without
  * cookies instead, for the tests of setup and sign-in themselves.

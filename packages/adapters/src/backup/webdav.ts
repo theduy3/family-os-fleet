@@ -134,7 +134,7 @@ export function createWebDavTarget(
 		async test() {
 			await ensureFolder();
 			const probe = `famos-probe-${randomBytes(6).toString('hex')}.tmp`;
-			await (await send(urlOf(probe), { method: 'PUT', body: 'FamilyOS' })).arrayBuffer();
+			await (await send(urlOf(probe), { method: 'PUT', body: 'kitty' })).arrayBuffer();
 			await (await send(urlOf(probe), { method: 'DELETE' })).arrayBuffer();
 		},
 	};

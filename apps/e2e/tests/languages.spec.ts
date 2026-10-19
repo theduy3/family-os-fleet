@@ -35,7 +35,7 @@ test.describe(() => {
 		await page.getByRole('radio', { name: /Türkçe/ }).click();
 		await expect(page.getByRole('heading', { name: 'Dilini seç' })).toBeVisible();
 		await page.getByRole('button', { name: 'Devam' }).click();
-		await expect(page.getByRole('heading', { name: "FamilyOS'e hoş geldin" })).toBeVisible();
+		await expect(page.getByRole('heading', { name: "kitty'ye hoş geldin" })).toBeVisible();
 		await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
 		await page.getByLabel('Adın').fill(ADMIN.name);
 		await page.getByLabel('E-posta').fill(ADMIN.email);

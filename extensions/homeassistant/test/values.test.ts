@@ -317,7 +317,7 @@ describe('entities', () => {
 		expect(stateRequests()).toHaveLength(2);
 	});
 
-	it('says too_many when the list is bigger than FamilyOS reads', async () => {
+	it('says too_many when the list is bigger than kitty reads', async () => {
 		k.http.serve(`${BASE}/api/states`, new ExternalHttpError('too_large'));
 		await connect();
 		expect(await entities()).toEqual({ entities: [], status: 'too_many' });

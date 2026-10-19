@@ -42,7 +42,7 @@
 	/**
 	 * Settings, Home Assistant, "What to show": the things the family shows on Today and on family
 	 * displays, each with a short name of its own. Tap a row to rename, move or remove it, or to
-	 * choose whether it can be switched from FamilyOS; Add searches what Home Assistant has.
+	 * choose whether it can be switched from kitty; Add searches what Home Assistant has.
 	 */
 	let {
 		full = $bindable(false),
@@ -185,7 +185,7 @@
 		LabelSchema.safeParse(editLabel).success ? undefined : 'homeassistant:show_label_error',
 	);
 	const index = $derived(editing ? items.findIndex((i) => i.id === editing?.id) : -1);
-	/** Only what FamilyOS can switch offers the choice. */
+	/** Only what kitty can switch offers the choice. */
 	const switchable = $derived(editing ? operationsOf(editing.entityId).length > 0 : false);
 	const editDirty = $derived(
 		editing !== null &&

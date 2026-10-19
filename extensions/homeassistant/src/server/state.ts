@@ -1,7 +1,7 @@
 import { ENTITY_ID_PATTERN, STATE_DOMAINS, type Value } from '../contract/index.ts';
 
 /**
- * Reading one entity of Home Assistant. An entity's answer holds much more than FamilyOS needs
+ * Reading one entity of Home Assistant. An entity's answer holds much more than kitty needs
  * (coordinates, accuracy, who a device belongs to), so the only way in is `pickState`, which keeps
  * seven fields and nothing else, and refuses persons, device trackers and zones.
  */

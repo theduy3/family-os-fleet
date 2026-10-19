@@ -1,7 +1,7 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "FamilyOS API",
+		"title": "kitty API",
 		"version": "v1",
 		"description": "Generated from route and action definitions. Do not edit."
 	},
@@ -1889,7 +1889,7 @@
 		"/api/v1/core/devices/address": {
 			"get": {
 				"operationId": "core.getFamilyAddress",
-				"summary": "The address the family reaches FamilyOS at, when the admin has set one",
+				"summary": "The address the family reaches kitty at, when the admin has set one",
 				"tags": [
 					"core"
 				],
@@ -12176,7 +12176,7 @@
 										"type": "string",
 										"minLength": 1,
 										"maxLength": 200,
-										"default": "FamilyOS"
+										"default": "kitty"
 									},
 									"pollMinutes": {
 										"type": "integer",

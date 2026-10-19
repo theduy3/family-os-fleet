@@ -43,7 +43,7 @@ export interface PromptInput {
 	days?: readonly string[];
 	/** The areas (extension ids) the tools cover, so the model knows what it cannot see. */
 	areas?: readonly string[];
-	/** The areas of FamilyOS the assistant cannot look into here, and why (see `missingBlock`). */
+	/** The areas of kitty the assistant cannot look into here, and why (see `missingBlock`). */
 	missing?: readonly AiMissingArea[];
 	/** Words the family already uses, such as its calendar tags (see `readVocabularies`). */
 	vocabularies?: readonly { label: string; words: readonly string[] }[];
@@ -140,12 +140,12 @@ function areasRule(
 ): string {
 	const listed = (areas ?? []).filter((a) => a !== 'core' && a !== 'assistant');
 	const covered = listed.length
-		? `Your tools cover these areas of FamilyOS: ${listed.join(', ')}. `
+		? `Your tools cover these areas of kitty: ${listed.join(', ')}. `
 		: '';
 	const named = missing?.length
 		? ' When it is what one of the areas under "Not here" keeps, name that area and say why you cannot see it (for example "Home is not installed here").'
 		: ' That area may not be installed or open to you.';
-	return `- ${covered}When a question, or a part of it, is about something none of your tools covers (a home, a car or a pet when no tool is about it, or anything the family does not keep in FamilyOS), say plainly that you cannot see anything about that in FamilyOS.${named} An empty answer from another area's tool is not an answer about it. Then answer the rest with your tools; when the thing may still be named in a task or an event, search for it there and say what you found. Never ask the person a question back about it, and never repeat their question.\n`;
+	return `- ${covered}When a question, or a part of it, is about something none of your tools covers (a home, a car or a pet when no tool is about it, or anything the family does not keep in kitty), say plainly that you cannot see anything about that in kitty.${named} An empty answer from another area's tool is not an answer about it. Then answer the rest with your tools; when the thing may still be named in a task or an event, search for it there and say what you found. Never ask the person a question back about it, and never repeat their question.\n`;
 }
 
 const WHY: Record<AiMissingArea['why'], string> = {
@@ -155,7 +155,7 @@ const WHY: Record<AiMissingArea['why'], string> = {
 };
 
 /**
- * The areas of FamilyOS this household has not got or keeps from the AI, worked out by the host,
+ * The areas of kitty this household has not got or keeps from the AI, worked out by the host,
  * so "nothing found" in another area is never taken for "there is none".
  */
 function missingBlock(missing: readonly AiMissingArea[] | undefined): string {
@@ -164,7 +164,7 @@ function missingBlock(missing: readonly AiMissingArea[] | undefined): string {
 	const lines = missing.map(
 		(m) => `- ${clean(m.name)} (${WHY[m.why]})${m.description ? `: ${clean(m.description)}` : ''}`,
 	);
-	return `\n\nNot here: areas of FamilyOS you cannot look into (worked out by FamilyOS, true):\n${lines.join('\n')}`;
+	return `\n\nNot here: areas of kitty you cannot look into (worked out by kitty, true):\n${lines.join('\n')}`;
 }
 
 /** The notes about the latest message, with what to do about them. */
@@ -224,7 +224,7 @@ export function systemPrompt(input: PromptInput): string {
 						(m) => `- ${m.name} (${m.handle})${m.about ? `: ${m.about.replace(/\s+/g, ' ')}` : ''}`,
 					)
 					.join('\n') || '- (none listed)';
-	return `You are the assistant of FamilyOS, a family organizer. You answer questions of one family member${
+	return `You are the assistant of kitty, a family organizer. You answer questions of one family member${
 		input.asker ? `, ${input.asker.name} (${input.asker.handle})` : ''
 	}.
 

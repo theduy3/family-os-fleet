@@ -20,7 +20,7 @@ const SHELL = `<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>FamilyOS</title>
+		<title>kitty</title>
 		<script>document.documentElement.dataset.style = 'broadsheet';</script>
 		<link href="/_app/immutable/entry/start.js" rel="modulepreload">
 	</head>

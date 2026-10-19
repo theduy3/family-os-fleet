@@ -1,6 +1,6 @@
-# Contributing to FamilyOS
+# Contributing to kitty
 
-Thank you for helping. FamilyOS is a family organizer that people run at home, so the bar is:
+Thank you for helping. kitty is a family organizer that people run at home, so the bar is:
 it keeps working, it keeps the family's data safe, and it stays small enough to maintain.
 
 ## Before you start
@@ -71,7 +71,7 @@ architecture.md and AGENTS.md in the same pull request.
 - **Keep them small** and about one thing. Do not refactor unrelated code in the same change.
 - **Commits follow [Conventional Commits](https://www.conventionalcommits.org/)**:
   `feat(calendar): …`, `fix(core): …`, `docs: …`. Release notes are generated from `feat` and
-  `fix` messages, so write them for the people who use FamilyOS, and mark breaking changes with
+  `fix` messages, so write them for the people who use kitty, and mark breaking changes with
   `feat!:` or a `BREAKING CHANGE:` footer.
 - Dependencies are pinned to exact versions. Explain why a new dependency is needed and check its
   maintenance; small, low-churn packages are preferred.
@@ -82,7 +82,7 @@ By contributing you agree that your contribution is licensed under the project's
 
 ## Good first contributions
 
-- **A language pack.** Translate FamilyOS into your language without touching code:
+- **A language pack.** Translate kitty into your language without touching code:
   `pnpm lang:template <code>` writes a pack from the English catalogs, `pnpm lang:check <dir>`
   reports what is missing. See [Languages](docs/guide/languages.md). A bundled language must be
   complete: the app's strings in `languages/<code>/app.json`, each extension's in its own
@@ -90,7 +90,7 @@ By contributing you agree that your contribution is licensed under the project's
 - **A theme pack.** A palette is a `tokens.json` of colour values (and optional fonts), checked
   for contrast with `pnpm theme:check <dir>`. See [Appearance](docs/guide/appearance.md).
 - **The user guide.** If something in [docs/guide](docs/guide/README.md) was unclear when you set
-  FamilyOS up, a pull request that makes it clearer helps the next family.
+  kitty up, a pull request that makes it clearer helps the next family.
 
 ## Code of conduct
 
