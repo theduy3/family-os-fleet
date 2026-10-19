@@ -2,7 +2,7 @@
 
 Quick add uses an AI model to turn what you share (a school notice, a photo of a letter, a message) into suggestions: an event, a task, things to buy. **The AI never changes anything itself.** Every suggestion waits until a person approves it, and an approved suggestion can be undone.
 
-kitty works without AI too: the calendar and lists are fully usable, and Quick add keeps what you share.
+FamilyOS works without AI too: the calendar and lists are fully usable, and Quick add keeps what you share.
 
 ## Choose a provider
 
@@ -14,7 +14,7 @@ Open **Settings → AI** (admins only). Under **Providers**, press **Add provide
 | Ollama (local) | Nothing leaves your home | Runs on your own computer; needs a capable machine (a Raspberry Pi is too slow). Start it with `docker compose --profile ollama up -d` and enter `http://ollama:11434/v1` as the **Address** |
 | OpenAI-compatible | Any other server (LM Studio, vLLM, OpenAI, a hosted API) | Enter its **Address** and **API key** |
 
-You can also set a provider in the server configuration with the `FAMOS_AI_*` variables (see the README). kitty applies them on every start: change them and restart, and the provider follows. It shows in **Settings → AI → Provider & models** marked as set by the server configuration and cannot be changed there.
+You can also set a provider in the server configuration with the `FAMOS_AI_*` variables (see the README). FamilyOS applies them on every start: change them and restart, and the provider follows. It shows in **Settings → AI → Provider & models** marked as set by the server configuration and cannot be changed there.
 
 Under **Models** on the same page, pick a provider and a model for each **role**:
 
@@ -34,7 +34,7 @@ Keys are stored encrypted and are never shown again. Changing a provider's addre
 
 ## What the AI sees
 
-For each shared item, kitty sends:
+For each shared item, FamilyOS sends:
 
 - what was shared: the text, the link, text files, and (if allowed) photos and PDFs;
 - the date and the next two weeks of dates, the family's time zone and language, and how the family writes dates and times (see [Region and formats](region.md));
@@ -42,16 +42,16 @@ For each shared item, kitty sends:
 - (for areas the AI may use) a short list of household records, up to 50 of each kind, so it can say which one a document is about: vehicles (name, plate, make, model, year, fuel), pets (name, species, breed), homes (name, rented or owned) and the things in them (brand, model, room, warranty end), open duties such as "Car insurance (Family car), due 2026-11-01". The AI sees short handles, not internal ids; no chassis numbers, addresses, amounts or notes;
 - the kinds of things it may suggest (event, task, shopping items) and their fields.
 
-It does **not** send your calendar, your lists, other shared items, email addresses, PINs or passwords. kitty keeps no copy of prompts or answers, only the count, tokens and cost of each call.
+It does **not** send your calendar, your lists, other shared items, email addresses, PINs or passwords. FamilyOS keeps no copy of prompts or answers, only the count, tokens and cost of each call.
 
 JPEG, PNG and WebP photos lose their location and other metadata (EXIF, XMP, IPTC, comments) as soon as they are shared, before they are stored or sent anywhere.
 
 ## Keeping areas away from the AI
 
-kitty is split into areas, such as the calendar, the lists, chores, the kitchen, vehicles, pets, home, and records (duties and papers). Under **Settings → AI → What the AI may read → Areas the AI may use** you choose, for each area:
+FamilyOS is split into areas, such as the calendar, the lists, chores, the kitchen, vehicles, pets, home, and records (duties and papers). Under **Settings → AI → What the AI may read → Areas the AI may use** you choose, for each area:
 
 - **Off**: the AI never sees that area, not even its names. Its actions are not offered to the model and its data is not put in the prompt. Everything keeps working by hand.
-- **Local only**: the AI may use the area, but only with a model on your own network (for example Ollama at home). kitty decides this by the address of the provider that would answer. If no such model is set up for the work, the AI simply does nothing there; **it never falls back to an internet provider on its own**.
+- **Local only**: the AI may use the area, but only with a model on your own network (for example Ollama at home). FamilyOS decides this by the address of the provider that would answer. If no such model is set up for the work, the AI simply does nothing there; **it never falls back to an internet provider on its own**.
 - **Any provider**: any provider you added may be used.
 
 **Sensitive areas.** An area holding private records is marked **Private records** and start **Off**; the others start with **Any provider**. A provider counts as local when its address resolves only to your own machine or home network. Opening a sensitive area to **Any provider** asks for a confirmation (**Allow any provider**), because its data will leave your home. Choosing **Local only** needs no confirmation. Only admins can change these choices.
@@ -62,16 +62,16 @@ Only areas that are turned on in **Settings → Family → Extensions** appear, 
 
 **The AI has no way out.** It can only write suggestions, and every suggestion waits for a person. It cannot send a message, create a share link or contact anyone outside your home, and text that the AI writes is shown as plain text: nothing in it is opened or loaded on its own. Even if a shared document contains instructions for the AI, the worst it can lead to is a wrong suggestion that you see before anything happens.
 
-**See what the AI did.** **Settings → AI → Usage & limits → See what the AI did** lists every time a model was asked something, newest first: when, for what (for example **Read shared items**), **which areas it looked at**, which provider and model, what it cost, and whether it worked. A call that drew on a record shows that area as well, for example **Finance** once you have opened it, so you can check that a locked area really stayed out. If a call was refused because an area is off, you see that too. It never shows what was shared or what the model answered; kitty does not keep that. **Show older** loads earlier entries.
+**See what the AI did.** **Settings → AI → Usage & limits → See what the AI did** lists every time a model was asked something, newest first: when, for what (for example **Read shared items**), **which areas it looked at**, which provider and model, what it cost, and whether it worked. A call that drew on a record shows that area as well, for example **Finance** once you have opened it, so you can check that a locked area really stayed out. If a call was refused because an area is off, you see that too. It never shows what was shared or what the model answered; FamilyOS does not keep that. **Show older** loads earlier entries.
 
 ## Privacy switches
 
 Under **Settings → AI → What the AI may read → What the AI sees**:
 
 - **Send photos and documents.** When off, only text is read. A share that is only a photo then shows a note saying so.
-- **Send names and descriptions.** When off, the AI is told nobody's name or description. Names your message itself writes ("Ivy has the dentist") are still matched to the people in your family by kitty, on your server, after the AI has answered; for anyone else, add people when you edit a suggestion.
+- **Send names and descriptions.** When off, the AI is told nobody's name or description. Names your message itself writes ("Ivy has the dentist") are still matched to the people in your family by FamilyOS, on your server, after the AI has answered; for anyone else, add people when you edit a suggestion.
 - **Send voice notes.** When off, voice notes are kept but never sent to the speech-to-text model. Audio is sent as it was recorded, so unlike photos it cannot be stripped of anything. With OpenRouter, voice notes cannot be limited to providers that keep no data, so the next switch does not apply to them; use OpenAI, Groq or your own server if that matters.
-- **Only providers that keep no data** (OpenRouter; off unless you turn it on). It is your choice, and kitty never limits which model you may use. **On:** only providers that keep no data and don't train on it serve your requests; some models, including most free ones, are then unavailable. **Off:** any provider of the chosen model may serve it, under its own data rules (some store prompts for a while, some train on them). It covers reading shared items and the assistant; voice notes (above) and search are not covered.
+- **Only providers that keep no data** (OpenRouter; off unless you turn it on). It is your choice, and FamilyOS never limits which model you may use. **On:** only providers that keep no data and don't train on it serve your requests; some models, including most free ones, are then unavailable. **Off:** any provider of the chosen model may serve it, under its own data rules (some store prompts for a while, some train on them). It covers reading shared items and the assistant; voice notes (above) and search are not covered.
 
   If a model has no such provider while this is on, nothing gets stuck: the shared item, the assistant's answer and **See what the AI did** say that no provider met the data rules, and point here. Turn this off or choose another model, then press **Try again**. After **Test connection** on an OpenRouter provider, the model list marks the models that need this off, and a note under the model says so when you pick one. If it happens while this is off, the limit comes from the privacy settings of your OpenRouter account (on openrouter.ai).
 

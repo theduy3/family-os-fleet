@@ -1,6 +1,6 @@
 # Notifications
 
-kitty tells people when something needs them. Everything is listed in the app; phone notifications and Telegram are optional copies.
+FamilyOS tells people when something needs them. Everything is listed in the app; phone notifications and Telegram are optional copies.
 
 ## What you are told about
 
@@ -24,9 +24,9 @@ Each person has their own list, in their own language.
 
 ## Notifications on a phone or computer
 
-Under **Settings → You → Notifications → This device** (the **Settings** link in the bell's popover leads there too), press **Turn on notifications on this device** and allow it when the browser asks. The device then gets notifications even when kitty is closed. **Send a test notification** checks that it works. **Turn off notifications on this device** stops them on this device only. Your devices are listed under **Devices with notifications**.
+Under **Settings → You → Notifications → This device** (the **Settings** link in the bell's popover leads there too), press **Turn on notifications on this device** and allow it when the browser asks. The device then gets notifications even when FamilyOS is closed. **Send a test notification** checks that it works. **Turn off notifications on this device** stops them on this device only. Your devices are listed under **Devices with notifications**.
 
-- **iPhone and iPad.** Notifications only work from the app on the Home Screen. In Safari tap Share, then **Add to Home Screen**, open kitty from there, and turn them on. This needs iOS 16.4 or newer.
+- **iPhone and iPad.** Notifications only work from the app on the Home Screen. In Safari tap Share, then **Add to Home Screen**, open FamilyOS from there, and turn them on. This needs iOS 16.4 or newer.
 - **Android, Windows, macOS, Linux.** Chrome, Edge, Firefox and Safari work. Use the installed app if you installed it.
 - Browsers only allow this over HTTPS; see [HTTPS and phones](https.md). If you pressed "Block" once, allow notifications for the site in your browser or system settings, then reload.
 

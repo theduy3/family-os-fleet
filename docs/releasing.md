@@ -1,10 +1,10 @@
 # Releasing
 
-kitty ships one product version as a Docker image. There is no release library: the version lives in `apps/server/package.json` (and `apps/web`), release notes come from Conventional Commit messages, and CI publishes on a tag.
+FamilyOS ships one product version as a Docker image. There is no release library: the version lives in `apps/server/package.json` (and `apps/web`), release notes come from Conventional Commit messages, and CI publishes on a tag.
 
 ## Versions
 
-[SemVer](https://semver.org/), applied to what a family running kitty sees:
+[SemVer](https://semver.org/), applied to what a family running FamilyOS sees:
 
 - **Patch** (0.2.1): fixes only.
 - **Minor** (0.3.0): new features; data and API change **expand-only** (AGENTS.md), so updating never needs manual steps.
@@ -39,7 +39,7 @@ Packages and the index are signed with one ed25519 key. Its public half is a tru
 **Rotating it** (because it may have leaked, or as a precaution):
 
 1. `node scripts/extension-key.mjs generate --out new-key.pem` writes the new private key (mode 600, never overwritten) and prints its trust root.
-2. Add that trust root to `TRUST_ROOTS` beside the old one, and release kitty with both. Wait until families have updated: a server only trusts keys it knows.
+2. Add that trust root to `TRUST_ROOTS` beside the old one, and release FamilyOS with both. Wait until families have updated: a server only trusts keys it knows.
 3. Replace the secret with the contents of `new-key.pem` (`gh secret set FAMOS_EXTENSION_SIGNING_KEY < new-key.pem`), then delete the file. The next release signs packages and the index with the new key; packages the old key signed keep working on servers that list both.
 4. In a later release, remove the old trust root. Packages it signed (installed ones are checked at every start) are then refused, so republish what families still need first. After a leak, skip the wait: remove the old key in the same release that adds the new one, and say so in the notes.
 
@@ -55,6 +55,6 @@ Packages and the index are signed with one ed25519 key. Its public half is a tru
 | Security | `fix(security)` |
 | Faster | `perf` |
 
-Docs, tests, refactors, CI and chores are left out, so write `feat` and `fix` subjects for the people who use kitty.
+Docs, tests, refactors, CI and chores are left out, so write `feat` and `fix` subjects for the people who use FamilyOS.
 
 `main` is never rewritten, so a line that reads wrongly is corrected by a later commit of any type. Give its body the footers `Release-note-for: <at least 7 characters of the commit's sha>` and `Release-note: <type(scope): subject>`: that header replaces the earlier commit's line and lands in the section its type picks. `Release-note: none` drops the line, and when a commit has several corrections the latest wins.

@@ -1,21 +1,21 @@
-# <img src="apps/web/static/favicon.svg" width="36" alt=""> kitty
+# <img src="apps/web/static/favicon.svg" width="36" alt=""> FamilyOS
 
-**A self-hosted, privacy-first organizer for families.** kitty brings a household's calendar,
+**A self-hosted, privacy-first organizer for families.** FamilyOS brings a household's calendar,
 tasks, shopping, chores, recipes and paperwork into one web app that runs on your own hardware (a
 Raspberry Pi is enough), with your data in one SQLite file. Share a school notice, a photo of a
 letter or a voice note, and an AI model of your choice turns it into suggestions: an event, a
 task, things to buy. Nothing changes until someone in the family approves it.
 
-![kitty on a phone and on a display on the kitchen wall: the time, the weather, the next thing, each person's day, chores, shopping and meals](docs/images/hero-kitchen.webp)
+![FamilyOS on a phone and on a display on the kitchen wall: the time, the weather, the next thing, each person's day, chores, shopping and meals](docs/images/hero-kitchen.webp)
 
 https://github.com/user-attachments/assets/25be65a8-3f14-42ee-a2e2-a92d369a6ce8
 
 > [!WARNING]
-> **Beta.** kitty works, but it is beta software. Until 1.0 there is **no
+> **Beta.** FamilyOS works, but it is beta software. Until 1.0 there is **no
 > backward-compatibility guarantee**: the data format, the API, the MCP tools and the pack formats
 > may change between 0.x versions. Upgrades migrate your data automatically, and any change that
 > needs a manual step is listed under "Breaking changes" in the release notes. **Back up before
-> every upgrade.** kitty has not had an independent security audit; keep it off the open
+> every upgrade.** FamilyOS has not had an independent security audit; keep it off the open
 > internet unless it is behind HTTPS (a VPN such as Tailscale or WireGuard is better). Read the
 > [disclaimer](DISCLAIMER.md) and the [security policy](SECURITY.md) before you put your family's
 > data in it.
@@ -26,7 +26,7 @@ https://github.com/user-attachments/assets/25be65a8-3f14-42ee-a2e2-a92d369a6ce8
 - [x] Install and remove extensions from Settings (official, signed packages); pets, vehicles, home,
       kitchen and photos & weather become optional
 - [ ] Home Assistant: sensors and who is home on Today and the wall display
-- [ ] Home Assistant: kitty notifications and actions from your automations
+- [ ] Home Assistant: FamilyOS notifications and actions from your automations
 - [ ] Home Assistant integration (HACS): the family calendar and lists as Home Assistant entities
 - [ ] Extensions from other authors, with your explicit consent
 - [ ] 1.0: a stable data format and API, with a backward-compatibility promise
@@ -80,9 +80,9 @@ Today arranges itself in one of three styles, with any colour palette, by day an
 **Bring your own AI agent.** Connect the agent you already use, such as
 [Hermes Agent](https://github.com/NousResearch/hermes-agent), over MCP with an app key, and ask it
 about your family's day. Here it answers from the family's shopping list and meal plan (left),
-which kitty shows on the right:
+which FamilyOS shows on the right:
 
-![Hermes Agent answering from kitty's shopping list and meal plan, next to kitty](docs/images/hermes-side-by-side.webp)
+![Hermes Agent answering from FamilyOS's shopping list and meal plan, next to FamilyOS](docs/images/hermes-side-by-side.webp)
 
 ## Quick start (Docker Compose)
 
@@ -100,7 +100,7 @@ under **Settings → Family → Members**.
 Everything lives in the `famos-data` volume (`/data` in the container): the database, shared
 files, nightly backups, installed packs and a generated secret.
 
-To install kitty as an app on phones and share to it, it must be served over **HTTPS** (for
+To install FamilyOS as an app on phones and share to it, it must be served over **HTTPS** (for
 example through Tailscale or behind Caddy) with `FAMOS_BASE_URL` set to that address. The
 [user guide](docs/guide/README.md) walks through installation, HTTPS, backups and everything else.
 
@@ -146,7 +146,7 @@ Encrypted off-site copies are set up under **Settings → System → Backups**; 
 
 ## AI providers
 
-kitty works without AI: the calendar, lists and everything else are fully usable, and Quick
+FamilyOS works without AI: the calendar, lists and everything else are fully usable, and Quick
 add keeps what you share. To turn shared things into suggestions, **bring your own model**:
 
 - **OpenRouter**: cloud models, pay per use. Requests ask for zero data retention by default.
@@ -164,7 +164,7 @@ never changes anything by itself: what it proposes is a suggestion a person appr
 
 ## Connect your own AI agent (MCP)
 
-kitty is a [Model Context Protocol](https://modelcontextprotocol.io) server at `/mcp`. An admin
+FamilyOS is a [Model Context Protocol](https://modelcontextprotocol.io) server at `/mcp`. An admin
 allows AI apps under **Settings → You → Connected apps**; each person then creates an **app key**
 for their agent (Claude Desktop, Claude Code or any MCP client that sends a bearer token). The
 agent reads only what that person may see, in the areas open to the AI, and every change it
@@ -211,12 +211,12 @@ the look and the page rules are in [docs/design/design-system.md](docs/design/de
 - [User guide](docs/guide/README.md): installation, HTTPS and phones, everyday use, members and
   devices, backups, AI and privacy, notifications, Telegram, email, calendars, displays,
   records, the assistant, MCP, languages, appearance and more
-- [Architecture](docs/architecture.md): how kitty is built and why
+- [Architecture](docs/architecture.md): how FamilyOS is built and why
 - [Design system](docs/design/design-system.md): page templates, components and tokens
 - [Releasing](docs/releasing.md)
 - [Security policy](SECURITY.md) · [Disclaimer](DISCLAIMER.md) · [Changelog](CHANGELOG.md)
 
 ## License
 
-[GNU AGPL v3.0 or later](LICENSE). You may self-host, modify and share kitty; if you run a
+[GNU AGPL v3.0 or later](LICENSE). You may self-host, modify and share FamilyOS; if you run a
 modified version for others over a network, you must offer them its source code.

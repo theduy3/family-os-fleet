@@ -22,7 +22,7 @@ You can add, change or remove duties later on the vehicle's page (see [What need
 
 ## Reminders
 
-Each duty is a reminder in kitty: you are told ahead of time (30 days for insurance and inspection, 21 for a service, 14 for tyres and tax; you can change it) and on the day. When it is done, tap **Done** and the date moves on by itself. For a renewed policy you can set the new date yourself in a suggestion (see below).
+Each duty is a reminder in FamilyOS: you are told ahead of time (30 days for insurance and inspection, 21 for a service, 14 for tyres and tax; you can change it) and on the day. When it is done, tap **Done** and the date moves on by itself. For a renewed policy you can set the new date yourself in a suggestion (see below).
 
 ## Papers
 

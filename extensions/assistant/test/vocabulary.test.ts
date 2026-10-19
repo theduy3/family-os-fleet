@@ -81,7 +81,7 @@ describe('what the tools cover', () => {
 		// and asked for the flat's name, with no tool that could look it up.
 		loopTurns(k.llm, [{ text: 'I can tell you what is due for the flat. What is its name?' }]);
 		const system = await ask('Where do we keep the flat papers, and what is due this month?');
-		expect(system).toContain('Your tools cover these areas of kitty: calendar, lists. When');
+		expect(system).toContain('Your tools cover these areas of FamilyOS: calendar, lists. When');
 		expect(system).toContain('Never ask the person a question back about it');
 	});
 });

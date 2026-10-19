@@ -113,7 +113,7 @@ export const UnderstandingSchema = z.object({
 	intent: z.enum(UNDERSTANDING_INTENTS),
 	mentions: z.array(MentionSchema),
 	/**
-	 * Sentences of the message, copied as written, that speak to kitty, an assistant, an AI or
+	 * Sentences of the message, copied as written, that speak to FamilyOS, an assistant, an AI or
 	 * "the system" rather than to people. Labelling them is reading; code decides what follows
 	 * (a suggestion resting on one is left out as an `instruction`).
 	 */

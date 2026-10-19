@@ -116,7 +116,7 @@ export const StagedExtensionSchema = z.object({
 	dependsOn: z.array(z.string()),
 	optional: z.array(z.string()),
 	reaches: ReachesSchema,
-	/** The key that signed it: `official` is the kitty project's. */
+	/** The key that signed it: `official` is the FamilyOS project's. */
 	signer: z.object({ keyId: z.string(), kind: z.string() }),
 });
 export type StagedExtension = z.infer<typeof StagedExtensionSchema>;

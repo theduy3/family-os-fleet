@@ -72,7 +72,7 @@ const settings = {
 	username: 'inbox@family.example',
 	password: PASSWORD,
 	mailbox: 'INBOX',
-	processedFolder: 'kitty',
+	processedFolder: 'FamilyOS',
 	pollMinutes: 5,
 	enabled: true,
 };
@@ -312,7 +312,7 @@ describe('reading the mailbox', () => {
 		expect(Buffer.concat(chunks).includes(Buffer.from('Exif'))).toBe(false);
 
 		expect(await readdir(join(mailDir, 'INBOX'))).toEqual(['2.eml']);
-		expect(await readdir(join(mailDir, 'kitty'))).toEqual(['1.eml']);
+		expect(await readdir(join(mailDir, 'FamilyOS'))).toEqual(['1.eml']);
 		const status = (await call('GET', '/api/v1/email/settings')).body;
 		expect(status).toMatchObject({ state: 'ok', processed: 1, unknownSenders: 1, failed: 0 });
 

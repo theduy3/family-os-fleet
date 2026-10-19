@@ -2,7 +2,7 @@
 	"case": "bare weekday: Lukas's \"Tuesday at 18:30\" on a Tuesday morning is today, with a real tag",
 	"model": "openrouter / nvidia/nemotron-3.5-super-vl:free",
 	"version": "assistant.understand/1",
-	"promptHash": "d9886ce63574ae96",
+	"promptHash": "1190b8c92537d14f",
 	"answers": [
 		{
 			"kind": "object",

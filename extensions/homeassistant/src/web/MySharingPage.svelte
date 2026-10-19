@@ -6,7 +6,7 @@
 	import { useHomeAssistant } from './i18n.js';
 
 	/**
-	 * Settings, You, Home Assistant: what kitty shows about where the signed-in person is.
+	 * Settings, You, Home Assistant: what FamilyOS shows about where the signed-in person is.
 	 * Only they choose it; an admin links them to a Home Assistant person and sees the choice,
 	 * nothing more. Saved as it is chosen.
 	 */

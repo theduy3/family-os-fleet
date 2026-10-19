@@ -101,7 +101,7 @@ describe('setItemControl', () => {
 		expect(listed[0]).toMatchObject({ control: true, confirm: false });
 	});
 
-	it('refuses switching for a thing kitty cannot switch', async () => {
+	it('refuses switching for a thing FamilyOS cannot switch', async () => {
 		const sensor = await add('sensor.outside_temperature');
 		const climate = await add('climate.hvac');
 		for (const item of [sensor, climate])

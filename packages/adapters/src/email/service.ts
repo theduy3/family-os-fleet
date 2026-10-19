@@ -153,7 +153,7 @@ export function createEmail(deps: EmailDeps) {
 			username: r?.username ?? '',
 			hasPassword: r !== undefined,
 			mailbox: r?.mailbox ?? 'INBOX',
-			processedFolder: r?.processed_folder ?? 'kitty',
+			processedFolder: r?.processed_folder ?? 'FamilyOS',
 			pollMinutes: r?.poll_minutes ?? 5,
 			enabled: r ? r.enabled === 1 : false,
 			state,

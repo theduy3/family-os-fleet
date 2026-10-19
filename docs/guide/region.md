@@ -1,6 +1,6 @@
 # Region and formats
 
-Language and region are two separate settings. The **[language](languages.md)** (English, Turkish or any installed pack) chooses the words in kitty, including the names of days and months. The **region format** chooses how dates, times, numbers, money and weeks are laid out. A family can read English and still have day-first dates, a 24-hour clock and weeks that start on Monday.
+Language and region are two separate settings. The **[language](languages.md)** (English, Turkish or any installed pack) chooses the words in FamilyOS, including the names of days and months. The **region format** chooses how dates, times, numbers, money and weeks are laid out. A family can read English and still have day-first dates, a 24-hour clock and weeks that start on Monday.
 
 ## What you can set
 

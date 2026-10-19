@@ -540,7 +540,7 @@ export interface MemberNote {
  * about are in `load`'s answer; the others show nothing. Notes of several such facets stand side
  * by side. They have no tone: what is said about a person is never coloured. `block` is the
  * extension's block that shows or hides them. `refreshMs`: how often to read again while the page
- * is open, for what changes without an event of kitty.
+ * is open, for what changes without an event of FamilyOS.
  */
 export interface MemberStatusFacet extends FacetBase {
 	kind: 'memberStatus';

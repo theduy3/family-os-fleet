@@ -172,7 +172,7 @@ export function createS3Target(config: S3Config, fetchImpl: typeof fetch = fetch
 
 		async test() {
 			const probe = `famos-probe-${randomBytes(6).toString('hex')}.tmp`;
-			await send(urlOf(probe), { method: 'PUT', body: Buffer.from('kitty') }).then((r) =>
+			await send(urlOf(probe), { method: 'PUT', body: Buffer.from('FamilyOS') }).then((r) =>
 				r.arrayBuffer(),
 			);
 			await send(urlOf(probe), { method: 'DELETE' }).then((r) => r.arrayBuffer());

@@ -2,7 +2,7 @@
 	"case": "Sunday: \"this week\" asked on the week's last day is the coming week",
 	"model": "openrouter / nvidia/nemotron-3-super-120b-a12b:free",
 	"version": "assistant.understand/1",
-	"promptHash": "d9886ce63574ae96",
+	"promptHash": "1190b8c92537d14f",
 	"answers": [
 		{
 			"kind": "object",

@@ -125,7 +125,7 @@ export function extensionScopeContract(
 
 /**
  * Port contract suites. Every adapter (and fake) for a port must pass its suite; this is what
- * "swappable" means in kitty .
+ * "swappable" means in FamilyOS .
  */
 
 export interface QueueHarness {

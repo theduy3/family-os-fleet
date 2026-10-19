@@ -1,7 +1,7 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "kitty API: lists",
+		"title": "FamilyOS API: lists",
 		"version": "v1",
 		"description": "Generated from route and action definitions. Do not edit."
 	},

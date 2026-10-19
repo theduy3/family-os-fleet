@@ -2,7 +2,7 @@
 	"case": "nothing this weekend: the next event is Date night on Saturday 31 October",
 	"model": "openrouter / nvidia/nemotron-3.5-super-vl:free",
 	"version": "assistant.understand/1",
-	"promptHash": "d9886ce63574ae96",
+	"promptHash": "1190b8c92537d14f",
 	"answers": [
 		{
 			"kind": "object",

@@ -285,7 +285,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Choose whether a Home Assistant item can be switched from kitty */
+        /** Choose whether a Home Assistant item can be switched from FamilyOS */
         post: operations["homeassistant.setItemControl"];
         delete?: never;
         options?: never;
@@ -353,7 +353,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Choose what kitty shows about where I am */
+        /** Choose what FamilyOS shows about where I am */
         post: operations["homeassistant.setMySharing"];
         delete?: never;
         options?: never;

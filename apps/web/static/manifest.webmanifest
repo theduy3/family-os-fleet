@@ -1,6 +1,6 @@
 {
-	"name": "kitty",
-	"short_name": "kitty",
+	"name": "FamilyOS",
+	"short_name": "FamilyOS",
 	"start_url": "/",
 	"scope": "/",
 	"display": "standalone",

@@ -255,7 +255,7 @@ export function ungrounded(
 
 /**
  * When the sentences that speak to the machine cover this much of a message, the message is the
- * sharer's own request ("kitty, add milk"), not something written into what they forwarded.
+ * sharer's own request ("FamilyOS, add milk"), not something written into what they forwarded.
  */
 const OWN_REQUEST = 0.8;
 
@@ -273,9 +273,9 @@ export interface Placed {
 
 /**
  * Where each mention rests in the shared message, by the words the model copied:
- * - A mention resting on a sentence that speaks to kitty or an AI (`addressed`) is an
+ * - A mention resting on a sentence that speaks to FamilyOS or an AI (`addressed`) is an
  *   instruction written into the message, not something it states, unless such sentences are
- *   nearly all of it (the sharer telling kitty what to add). Its quote decides; without one,
+ *   nearly all of it (the sharer telling FamilyOS what to add). Its quote decides; without one,
  *   where the message writes its title or target.
  * - Notes that repeat what another mention of the reading is about ("Bring the football kit" as
  *   the notes of a dentist visit, next to a task of that name), and that its own quote does not

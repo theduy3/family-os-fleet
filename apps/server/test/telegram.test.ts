@@ -269,7 +269,7 @@ describe('Telegram settings and linking', () => {
 			linked: false,
 		});
 		expect(await link(55)).toBe(
-			'Linked to kitty as Parent. Write to me to ask the assistant; forward messages or send photos and documents to send them to Quick add.',
+			'Linked to FamilyOS as Parent. Write to me to ask the assistant; forward messages or send photos and documents to send them to Quick add.',
 		);
 		expect((await call('GET', '/api/v1/telegram/link')).body).toMatchObject({
 			linked: true,

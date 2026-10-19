@@ -17,7 +17,7 @@ import { type HomeAssistantTables, tables } from './store.ts';
 
 /**
  * What the family shows from Home Assistant: a few sensors, each with a short name of its own,
- * and for each the family's choice whether it may be switched from kitty. Disconnecting keeps
+ * and for each the family's choice whether it may be switched from FamilyOS. Disconnecting keeps
  * them, so a reconnect to the same Home Assistant finds them again.
  */
 
@@ -116,17 +116,17 @@ export const renameItem = defineAction({
 
 export const setItemControl = defineAction({
 	id: 'homeassistant.setItemControl',
-	title: 'Choose whether a Home Assistant item can be switched from kitty',
+	title: 'Choose whether a Home Assistant item can be switched from FamilyOS',
 	input: SetItemControlInputSchema,
 	output: ItemSchema,
 	requires: homeassistantManage.id,
 	approval: 'never',
-	// What kitty may switch in the home is a person's decision, never a suggestion.
-	refuseProposal: async () => 'Only a person can choose what may be switched from kitty.',
+	// What FamilyOS may switch in the home is a person's decision, never a suggestion.
+	refuseProposal: async () => 'Only a person can choose what may be switched from FamilyOS.',
 	async run(uow, input) {
 		const row = await findItem(uow, input.id);
 		if (input.control && operationsOf(row.entity_id).length === 0)
-			throw new FamosError('bad_request', 'kitty cannot switch this kind of thing');
+			throw new FamosError('bad_request', 'FamilyOS cannot switch this kind of thing');
 		const updated = {
 			...row,
 			control: input.control ? 1 : 0,

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { orderedGroups } from './role-groups.js';
 
 const names: Record<string, string> = {
-	core: 'kitty',
+	core: 'FamilyOS',
 	board: 'Board',
 	calendar: 'Calendar',
 	homeassistant: 'Home Assistant',

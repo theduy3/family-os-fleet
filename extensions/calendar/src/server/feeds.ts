@@ -195,8 +195,8 @@ export const feedRoute = defineRoute({
 		const members = await ctx.family.members();
 		const name =
 			feed.scope === 'family'
-				? 'kitty'
-				: `kitty · ${members.find((m) => m.id === feed.scope)?.displayName ?? ''}`.trim();
+				? 'FamilyOS'
+				: `FamilyOS · ${members.find((m) => m.id === feed.scope)?.displayName ?? ''}`.trim();
 		return {
 			text: buildCalendar(
 				name,

@@ -167,7 +167,7 @@ export function buildCalendar(
 	const lines = [
 		'BEGIN:VCALENDAR',
 		'VERSION:2.0',
-		'PRODID:-//kitty//Calendar//EN',
+		'PRODID:-//FamilyOS//Calendar//EN',
 		'CALSCALE:GREGORIAN',
 		'METHOD:PUBLISH',
 		`X-WR-CALNAME:${escapeText(name)}`,

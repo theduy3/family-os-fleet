@@ -189,7 +189,7 @@ export function findApp(): AppContext | undefined {
 
 export function useApp(): AppContext {
 	const context = getContext<AppContext | undefined>(KEY);
-	if (!context) throw new Error('useApp() called outside the kitty app');
+	if (!context) throw new Error('useApp() called outside the FamilyOS app');
 	return context;
 }
 

@@ -70,7 +70,7 @@ jobs:
           node scripts/release-notes.mjs "$VERSION" > notes.md
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" --title "kitty $VERSION" --notes-file notes.md $prerelease
+          gh release create "$GITHUB_REF_NAME" --title "FamilyOS $VERSION" --notes-file notes.md $prerelease
 
   # The extension packages the image ships, released with the product's version: attached to the
   # release and added to the signed index servers look in (Settings → Extensions → Look for
@@ -83,6 +83,6 @@ jobs:
     uses: ./.github/workflows/publish-extensions.yml
     with:
       tag: ${{ github.ref_name }}
-      title: kitty ${{ github.ref_name }}
+      title: FamilyOS ${{ github.ref_name }}
     secrets:
       FAMOS_EXTENSION_SIGNING_KEY: ${{ secrets.FAMOS_EXTENSION_SIGNING_KEY }}

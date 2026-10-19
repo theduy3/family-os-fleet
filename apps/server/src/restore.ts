@@ -9,7 +9,7 @@ import { openRuntime } from './runtime.ts';
 export interface RestoreOptions {
 	/** The extensions this server has: a backup with migrations newer than theirs is refused. */
 	extensions: readonly ExtensionDefinition[];
-	/** Restore even when the backup is from a newer kitty. */
+	/** Restore even when the backup is from a newer FamilyOS. */
 	force?: boolean;
 	/** An age identity file, for backups encrypted to a recipient key. */
 	identity?: string;
@@ -67,7 +67,7 @@ export async function restoreFile(config: Config, file: string, options: Restore
 		});
 		if (unknown.length > 0 && !options.force) {
 			throw new Error(
-				`Backup is from a newer kitty (${manifest.appVersion}); unknown migrations: ${unknown.join(', ')}`,
+				`Backup is from a newer FamilyOS (${manifest.appVersion}); unknown migrations: ${unknown.join(', ')}`,
 			);
 		}
 		await restoreBackup({

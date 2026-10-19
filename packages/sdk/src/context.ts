@@ -303,7 +303,7 @@ export interface ActionInvoker {
 	 */
 	aiDigests(options?: { local?: boolean; actor?: Actor }): AiDigestInfo[];
 	/**
-	 * The areas of kitty the AI cannot look into here, so an agent can say so plainly ("Home is
+	 * The areas of FamilyOS the AI cannot look into here, so an agent can say so plainly ("Home is
 	 * not installed here") instead of reading an empty answer from another area as "there is
 	 * none": extensions this server can install that are not installed, installed ones that are
 	 * turned off, and areas closed to the AI (off, or local-only when the model is not `local`).

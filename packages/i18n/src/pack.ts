@@ -199,7 +199,7 @@ export function validatePack(
 	if (options.appVersion && !satisfiesRange(options.appVersion, manifest.famos)) {
 		return {
 			ok: false,
-			error: `The pack is made for kitty ${manifest.famos}, this is ${options.appVersion}`,
+			error: `The pack is made for FamilyOS ${manifest.famos}, this is ${options.appVersion}`,
 		};
 	}
 	if (typeof rawCatalogs !== 'object' || rawCatalogs === null || Array.isArray(rawCatalogs)) {

@@ -9,7 +9,7 @@
 ## Checklist
 
 - [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` pass
-- [ ] The title follows Conventional Commits (`feat(calendar): …`, `fix(core): …`) and describes the change for the people who use kitty; breaking changes are marked (`feat!:`)
+- [ ] The title follows Conventional Commits (`feat(calendar): …`, `fix(core): …`) and describes the change for the people who use FamilyOS; breaking changes are marked (`feat!:`)
 - [ ] It follows [AGENTS.md](../AGENTS.md); a rule that changes is updated in `docs/architecture.md` too
 - [ ] Routes changed: `openapi.json`, `packages/api-client` and the extensions' API types regenerated with `pnpm gen`
 - [ ] Migrations: a new, hand-written, expand-only migration (no released migration edited) with its table types

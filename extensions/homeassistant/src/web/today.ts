@@ -14,7 +14,7 @@ export const presenceBlock: TodayBlockContribution = {
 /**
  * Home, Away or the place beside each name, for the people who chose to show it. Read through
  * `GET /presence`, which a display granted it may call (and which then answers only for those
- * who chose displays too). Someone coming home is no event of kitty, so it reads again each
+ * who chose displays too). Someone coming home is no event of FamilyOS, so it reads again each
  * minute, as often as the server asks Home Assistant.
  */
 export const presenceToday: MemberStatusFacet = {

@@ -8,8 +8,8 @@ Screens and the family's shared tablets and phones are all listed under **Settin
 
 Adding a screen takes four short steps. You need the screen and a phone or computer where you are signed in as an admin.
 
-1. On kitty, open **Settings → Family → Devices** and press **Add a device**. It asks **What are you adding?**: choose **A screen for the wall or a TV**.
-2. **Open this address on the screen.** The panel shows the address to open in the screen's web browser (`<your kitty address>/display`) and a QR code of it, for a tablet that can scan it with its camera. Press **Next**.
+1. On FamilyOS, open **Settings → Family → Devices** and press **Add a device**. It asks **What are you adding?**: choose **A screen for the wall or a TV**.
+2. **Open this address on the screen.** The panel shows the address to open in the screen's web browser (`<your FamilyOS address>/display`) and a QR code of it, for a tablet that can scan it with its camera. Press **Next**.
 3. **Type the code it shows.** The screen now shows **Connect this screen** and a code like `ABCD-EFGH`. Type it under **Code on the screen** and press **Next**.
 4. **Choose what it may show.** Give it a **Name of the screen** such as "Hallway", untick what it should not show (see below) and press **Connect the screen**.
 
@@ -23,7 +23,7 @@ A screen that is not connected yet shows **Connect this screen** with the same f
 
 A **family device** is a tablet or phone the family shares, such as the kitchen tablet. On it, people pick their name and sign in with a PIN instead of a password. Press **Add a device** and choose **A tablet or phone the family shares**:
 
-1. **Open kitty on it**, at the address the panel shows.
+1. **Open FamilyOS on it**, at the address the panel shows.
 2. **Sign in once** there with your own email and password.
 3. **Make it a family device.** On that device, open **Settings → Family → Devices**, give it a name ("Kitchen tablet") and press **Make this a family device**. When you are on that device already, the panel has the name field and the button itself.
 
@@ -96,9 +96,9 @@ When nobody has touched a screen for a while it goes into **ambient mode**: a ph
 2. Each picture is shrunk on your device before it is sent (longest side 1920 pixels), so uploads are quick and details such as the location are not kept.
 3. The pictures appear in a grid. To take one off the screens, press **Remove**, then **Remove for good?**.
 
-The photos stay on your kitty; nothing is sent anywhere. A screen can only show them if it may **Show family photos on a display**. Up to 500 photos are kept, and a screen cycles through up to 200 of them in random order. Without photos, ambient mode is a calm clock.
+The photos stay on your FamilyOS; nothing is sent anywhere. A screen can only show them if it may **Show family photos on a display**. Up to 500 photos are kept, and a screen cycles through up to 200 of them in random order. Without photos, ambient mode is a calm clock.
 
-**Weather** is off until you turn on **Show the weather on Today and on displays** and choose a **Place** (search for it and press **Use this place**; setup also offers this once, right after you create your account). kitty asks Open-Meteo.com for the forecast and sends only the place's coordinates, rounded to about one kilometre; nothing else. Weather data by Open-Meteo.com is shown on the screen.
+**Weather** is off until you turn on **Show the weather on Today and on displays** and choose a **Place** (search for it and press **Use this place**; setup also offers this once, right after you create your account). FamilyOS asks Open-Meteo.com for the forecast and sends only the place's coordinates, rounded to about one kilometre; nothing else. Weather data by Open-Meteo.com is shown on the screen.
 
 When the weather is on, the sky behind it shows the weather: sun, clouds, rain, snow, a storm, fog, or a clear night with the moon and stars. On Today, on a person's screen and on a display, the sky fills the weather block; in ambient mode without photos it fills the whole screen behind the clock. It moves gently and uses very little power; when the device asks for less motion, it stays still.
 

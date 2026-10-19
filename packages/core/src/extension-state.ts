@@ -28,7 +28,7 @@ import { readJson, writeJson } from './settings-json.ts';
  * - `newer_data`: the database holds migrations of a newer version;
  * - `migration_order`: a migration it brings sorts before one already applied;
  * - `migration_failed`, `start_failed`: its migrations or its start failed (`failed`);
- * - `sdk` (`needs`, `has`): it needs another version of kitty;
+ * - `sdk` (`needs`, `has`): it needs another version of FamilyOS;
  * - `missing_dependency`, `dependency_refused` (`extensionId`): what it needs is missing or was
  *   left out itself;
  * - `name_clash`: its name or tables clash with the host's or another extension's;

@@ -128,7 +128,7 @@ function pinPlugin(
 
 export function authOptions(options: IdentityOptions): BetterAuthOptions {
 	return {
-		appName: 'kitty',
+		appName: 'FamilyOS',
 		baseURL: options.baseURL,
 		basePath: '/api/auth',
 		secret: options.secret,
