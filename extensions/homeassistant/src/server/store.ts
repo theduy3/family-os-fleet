@@ -29,7 +29,7 @@ export type HomeAssistantTables = {
 		label: string;
 		/** 0, 1, 2 … in the order shown. */
 		position: number;
-		/** 1: the family allowed switching it from kitty. Off until someone turns it on. */
+		/** 1: the family allowed switching it from FamilyOS. Off until someone turns it on. */
 		control: number;
 		/** 1: ask before switching it. On until someone turns it off. */
 		confirm: number;

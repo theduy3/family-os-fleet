@@ -314,7 +314,7 @@
 		}
 	}
 
-	// "Back to kitty" returns to the last page outside settings (and outside More).
+	// "Back to FamilyOS" returns to the last page outside settings (and outside More).
 	afterNavigate(({ to }) => {
 		if (!to) return;
 		const p = to.url.pathname;

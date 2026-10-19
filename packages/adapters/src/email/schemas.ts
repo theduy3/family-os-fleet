@@ -66,7 +66,7 @@ export const EmailSettingsInputSchema = z.object({
 	/** Omit to keep the stored password. */
 	password: z.string().min(1).max(500).optional(),
 	mailbox: folder.default('INBOX'),
-	processedFolder: folder.default('kitty'),
+	processedFolder: folder.default('FamilyOS'),
 	pollMinutes: z.number().int().min(2).max(1440).default(5),
 	enabled: z.boolean().default(true),
 });

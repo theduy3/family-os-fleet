@@ -1,6 +1,6 @@
 /**
- * The settings an AI app needs to reach kitty, per kind of app, as the text a person copies
- * into it. kitty speaks MCP over HTTP with the app key sent as a Bearer token.
+ * The settings an AI app needs to reach FamilyOS, per kind of app, as the text a person copies
+ * into it. FamilyOS speaks MCP over HTTP with the app key sent as a Bearer token.
  */
 export type AppKind = 'claude-desktop' | 'claude-code' | 'other';
 export const APP_KINDS: readonly AppKind[] = ['claude-desktop', 'claude-code', 'other'];

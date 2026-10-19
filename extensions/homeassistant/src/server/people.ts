@@ -133,7 +133,7 @@ export const unlinkPerson = defineAction({
 
 export const setMySharing = defineAction({
 	id: 'homeassistant.setMySharing',
-	title: 'Choose what kitty shows about where I am',
+	title: 'Choose what FamilyOS shows about where I am',
 	input: SetMySharingInputSchema,
 	output: MySharingSchema,
 	requires: OWN_CHOICES,

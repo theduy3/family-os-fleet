@@ -140,7 +140,7 @@ export async function readBackupManifest(file: string): Promise<BackupManifest> 
 			});
 		},
 	});
-	if (raw === undefined) throw new Error(`${file} is not a kitty backup (no manifest.json)`);
+	if (raw === undefined) throw new Error(`${file} is not a FamilyOS backup (no manifest.json)`);
 	const manifest = JSON.parse(raw) as BackupManifest;
 	if (manifest.format !== BACKUP_FORMAT)
 		throw new Error(`Unsupported backup format ${manifest.format}`);

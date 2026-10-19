@@ -50,7 +50,7 @@ export const S3ConfigSchema = z.object({
 export type S3Config = z.infer<typeof S3ConfigSchema>;
 
 export const WebDavConfigSchema = z.object({
-	/** The folder to write into, e.g. `https://cloud/remote.php/dav/files/anna/kitty`. */
+	/** The folder to write into, e.g. `https://cloud/remote.php/dav/files/anna/FamilyOS`. */
 	url: Address,
 	username: z.string().trim().min(1).max(200),
 	password: z.string().min(1).max(500),

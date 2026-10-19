@@ -73,7 +73,7 @@ export function mountMcp(
 		if (!(await tokens.isEnabled())) return c.json({ error: { code: 'not_found' } }, 404);
 
 		const fail = (status: 401 | 403 | 429, code: number, message: string, retry?: number) => {
-			if (status === 401) c.header('www-authenticate', 'Bearer realm="kitty MCP"');
+			if (status === 401) c.header('www-authenticate', 'Bearer realm="FamilyOS MCP"');
 			if (retry) c.header('retry-after', String(retry));
 			return c.json(rpcError(code, message), status);
 		};
@@ -91,7 +91,7 @@ export function mountMcp(
 				);
 
 		const header = /^Bearer\s+(\S+)$/i.exec(c.req.header('authorization') ?? '');
-		if (!header) return unauthorized('Send an Authorization: Bearer header with a kitty token');
+		if (!header) return unauthorized('Send an Authorization: Bearer header with a FamilyOS token');
 		const principal = await tokens.authenticate(header[1]);
 		if (!principal) return unauthorized('The token is unknown, expired or revoked');
 		const holder = {

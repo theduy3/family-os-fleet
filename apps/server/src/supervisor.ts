@@ -66,9 +66,9 @@ export async function supervise(deps: SupervisorDeps): Promise<number> {
 					: Math.min(delay * 2, MAX_DELAY_MS)
 				: 0;
 		if (delay > 0) {
-			deps.log(`kitty restarts in ${delay / 1000} s`);
+			deps.log(`FamilyOS restarts in ${delay / 1000} s`);
 			await deps.wait(delay, stopping);
 			if (stopSignal) return 0;
-		} else deps.log('kitty restarts');
+		} else deps.log('FamilyOS restarts');
 	}
 }

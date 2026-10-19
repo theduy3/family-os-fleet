@@ -1,16 +1,16 @@
 # Bring your own agent (MCP)
 
-If you already use a personal AI agent, such as Hermes Agent by Nous Research, Claude Desktop, Claude Code or another app that supports the **Model Context Protocol (MCP)**, you can connect it to kitty instead of using the built-in [assistant](assistant.md). Then you can ask your agent "what is on the calendar this week?" or "put milk on the shopping list" from wherever you already talk to it.
+If you already use a personal AI agent, such as Hermes Agent by Nous Research, Claude Desktop, Claude Code or another app that supports the **Model Context Protocol (MCP)**, you can connect it to FamilyOS instead of using the built-in [assistant](assistant.md). Then you can ask your agent "what is on the calendar this week?" or "put milk on the shopping list" from wherever you already talk to it.
 
-**It has exactly the powers of the [assistant](assistant.md), and no more.** The agent sees only what you may see, and only in the areas the family has opened to the AI. Every change it proposes is a *suggestion* that you approve in kitty, like everything else the AI does. It cannot send anything outside, and it cannot do what you cannot do.
+**It has exactly the powers of the [assistant](assistant.md), and no more.** The agent sees only what you may see, and only in the areas the family has opened to the AI. Every change it proposes is a *suggestion* that you approve in FamilyOS, like everything else the AI does. It cannot send anything outside, and it cannot do what you cannot do.
 
-**Its memory stays with the agent.** kitty does not store what your agent remembers about you. Notes kept by the built-in assistant are never given to an outside agent.
+**Its memory stays with the agent.** FamilyOS does not store what your agent remembers about you. Notes kept by the built-in assistant are never given to an outside agent.
 
-kitty does not talk to other agents on its own (the "agent-to-agent" kind of protocol is not supported): your agent connects to kitty, not the other way round.
+FamilyOS does not talk to other agents on its own (the "agent-to-agent" kind of protocol is not supported): your agent connects to FamilyOS, not the other way round.
 
 ## Turn it on
 
-AI apps cannot connect until an admin allows it: **Settings → You → Connected apps**, then **Allow AI apps to connect** (under **For the whole family**). kitty asks you to confirm first, and after you turn it on or off a notice offers **Undo**. The assistant's page links here too (**Use your own AI agent**), and so does **Settings → AI → Usage & limits**. While it is off, no app key works.
+AI apps cannot connect until an admin allows it: **Settings → You → Connected apps**, then **Allow AI apps to connect** (under **For the whole family**). FamilyOS asks you to confirm first, and after you turn it on or off a notice offers **Undo**. The assistant's page links here too (**Use your own AI agent**), and so does **Settings → AI → Usage & limits**. While it is off, no app key works.
 
 Who may create app keys is a permission, **Connect AI apps with their own app key**. Admins and members have it by default; supervised members and guests do not. An app key lets an app the family did not choose read everything its holder can see and send it to that app's own AI provider, which the family's AI settings do not cover, so children do not get it unless an admin decides so. Change it per role in **Settings → Family → Roles**; a key someone already made stops working as soon as their role no longer has the permission.
 
@@ -20,8 +20,8 @@ Each app gets its own **app key**: like a password only for that app, which you 
 
 1. **Turn on AI apps.** For the whole family, once; an admin presses **Turn on**. When it is on already, this step is done and says **On for the whole family**.
 2. **Create a key for the app.** Give it a **Name** that says where it will be used ("Claude Desktop on my laptop"), choose **What it may do** (**Read only**, or **Read and suggest changes**; suggestions always wait for a family member to approve them) and, under **Valid for**, 30, 90, 180 or 365 days (90 by default). When it runs out it simply stops working; create a new one. Press **Create app key**.
-3. **Copy the settings into the app.** The app key is shown here **once**; kitty keeps only a fingerprint of it, so a lost key cannot be looked up: create a new one and revoke the old one. Under **Which app?** pick the app and press **Copy** on the block shown; it already carries the address and the key:
-   - **Claude Desktop:** in Claude Desktop open Settings, Developer, **Edit config**, add the block and restart Claude. Claude Desktop reaches kitty through a small helper (`npx mcp-remote`), so that computer needs [Node.js](https://nodejs.org).
+3. **Copy the settings into the app.** The app key is shown here **once**; FamilyOS keeps only a fingerprint of it, so a lost key cannot be looked up: create a new one and revoke the old one. Under **Which app?** pick the app and press **Copy** on the block shown; it already carries the address and the key:
+   - **Claude Desktop:** in Claude Desktop open Settings, Developer, **Edit config**, add the block and restart Claude. Claude Desktop reaches FamilyOS through a small helper (`npx mcp-remote`), so that computer needs [Node.js](https://nodejs.org).
    - **Claude Code:** one command to run once in a terminal (`claude mcp add --transport http familyos …`).
    - **Other apps:** a block to add where the app lists its MCP servers (see [the settings by hand](#for-developers-the-settings-by-hand) below). Some apps ask for the address and the header one by one.
 
@@ -35,7 +35,7 @@ Treat it like a password. It shows whoever holds it what you could see, in the a
 
 The app key is a bearer **token**; developers and most apps' documentation call it that. **For developers** at the foot of the Connected apps page shows the same. You need your agent's setting for an **MCP server over HTTP with a custom header**:
 
-- **Address:** `https://<your kitty address>/mcp` (the page shows yours)
+- **Address:** `https://<your FamilyOS address>/mcp` (the page shows yours)
 - **Header:** `Authorization: Bearer famos_…`
 
 A typical configuration looks like this (the exact keys differ per app; this is the **Other apps** block):
@@ -44,7 +44,7 @@ A typical configuration looks like this (the exact keys differ per app; this is 
 {
   "mcpServers": {
     "familyos": {
-      "url": "https://<your kitty address>/mcp",
+      "url": "https://<your FamilyOS address>/mcp",
       "headers": { "Authorization": "Bearer famos_…" }
     }
   }
@@ -58,7 +58,7 @@ Claude Desktop starts only local servers from its config, so its block runs `mcp
   "mcpServers": {
     "familyos": {
       "command": "npx",
-      "args": ["mcp-remote", "https://<your kitty address>/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+      "args": ["mcp-remote", "https://<your FamilyOS address>/mcp", "--header", "Authorization:${AUTH_HEADER}"],
       "env": { "AUTH_HEADER": "Bearer famos_…" }
     }
   }
@@ -72,7 +72,7 @@ Hermes Agent reads its MCP servers from the `mcp_servers` section of its config 
 ```yaml
 mcp_servers:
   familyos:
-    url: "https://<your kitty address>/mcp"
+    url: "https://<your FamilyOS address>/mcp"
     headers:
       Authorization: "Bearer famos_…"
 ```
@@ -83,7 +83,7 @@ Use HTTPS when the agent is not on your home network (see [HTTPS and phones](htt
 
 ### An agent that runs in the cloud
 
-An agent hosted by its maker (for example Hermes Agent on Nous Research's cloud) is not on your home network, so it cannot reach kitty until you open a route in. Open only the agent's door: `/mcp` needs nothing else from kitty, so the rest of the app can stay private.
+An agent hosted by its maker (for example Hermes Agent on Nous Research's cloud) is not on your home network, so it cannot reach FamilyOS until you open a route in. Open only the agent's door: `/mcp` needs nothing else from FamilyOS, so the rest of the app can stay private.
 
 With a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) there is no port to open on your router, and the tunnel can be limited to that one path. In the `cloudflared` configuration:
 
@@ -105,7 +105,7 @@ Once `/mcp` is on the internet, the app key is the only key, so:
 
 A hosted agent may keep its MCP settings somewhere other than a config file you edit (a settings screen, or a file inside its instance); look for "MCP servers" in its own settings.
 
-**Which apps work.** Apps that accept a custom bearer header work. Apps that can *only* sign in through OAuth (a "Sign in with…" window) cannot connect yet: kitty uses personal tokens, as Home Assistant does, and does not implement the OAuth flow. Tokens in the address (`?token=…`) are refused on purpose, because addresses end up in logs and history.
+**Which apps work.** Apps that accept a custom bearer header work. Apps that can *only* sign in through OAuth (a "Sign in with…" window) cannot connect yet: FamilyOS uses personal tokens, as Home Assistant does, and does not implement the OAuth flow. Tokens in the address (`?token=…`) are refused on purpose, because addresses end up in logs and history.
 
 ## What the app can do
 

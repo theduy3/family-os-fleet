@@ -135,7 +135,7 @@ export function reachOf(entry: Entry, list: readonly Entry[]): Reach {
 	};
 }
 
-/** It only works inside kitty: no host, no typed address, no home network. */
+/** It only works inside FamilyOS: no host, no typed address, no home network. */
 export const staysInside = (reach: Reach) =>
 	reach.hosts.length === 0 && !reach.userUrls && !reach.local;
 

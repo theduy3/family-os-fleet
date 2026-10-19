@@ -1,28 +1,28 @@
 # Email
 
-Email lets school notices, invitations and bills reach Quick add without anyone opening the app. It is optional. kitty reads **one dedicated mailbox** every few minutes and turns the unread mail of the people you allow into Quick add items, marked Email. Quick add then reads them like anything else you share: suggestions wait for someone to approve them.
+Email lets school notices, invitations and bills reach Quick add without anyone opening the app. It is optional. FamilyOS reads **one dedicated mailbox** every few minutes and turns the unread mail of the people you allow into Quick add items, marked Email. Quick add then reads them like anything else you share: suggestions wait for someone to approve them.
 
 ## Why a dedicated mailbox
 
-kitty logs in to the mailbox with an IMAP user name and an **app password**. Most families should not hand that to their personal inbox, so make a mailbox only for this:
+FamilyOS logs in to the mailbox with an IMAP user name and an **app password**. Most families should not hand that to their personal inbox, so make a mailbox only for this:
 
 - an address on your own domain, or at Fastmail, mailbox.org or a similar provider;
 - a mail server you run yourself;
-- Proton Mail through Proton Bridge. Bridge uses a certificate it made itself, so give kitty the Bridge certificate authority with the standard Node setting `NODE_EXTRA_CA_CERTS` (certificates are always checked).
+- Proton Mail through Proton Bridge. Bridge uses a certificate it made itself, so give FamilyOS the Bridge certificate authority with the standard Node setting `NODE_EXTRA_CA_CERTS` (certificates are always checked).
 
-**Gmail and Outlook.com accounts cannot be connected directly.** They only accept a Google or Microsoft sign-in (OAuth) for IMAP, and kitty does not use those sign-ins. Forward from them instead (see below).
+**Gmail and Outlook.com accounts cannot be connected directly.** They only accept a Google or Microsoft sign-in (OAuth) for IMAP, and FamilyOS does not use those sign-ins. Forward from them instead (see below).
 
 ## Connect the mailbox (admin, once)
 
 1. Create the mailbox and an app password for it (or its normal password if your provider has no app passwords).
-2. In kitty open **Settings → System → Email**.
+2. In FamilyOS open **Settings → System → Email**.
 3. Enter the **IMAP server** (for example `imap.fastmail.com`), the **Port** (`993`), the **User name** and the **Password**.
-4. Leave **Mailbox to read** as `INBOX` and **Move handled mail to** as `kitty` (it is created if it does not exist).
-5. Press **Save and test**. kitty logs in, opens the mailbox and creates the folder. If something is wrong the page says what: wrong user name or password, server not reachable, certificate refused, mailbox missing, folder not usable. What you typed is saved, but reading stays switched off until a test works.
+4. Leave **Mailbox to read** as `INBOX` and **Move handled mail to** as `FamilyOS` (it is created if it does not exist).
+5. Press **Save and test**. FamilyOS logs in, opens the mailbox and creates the folder. If something is wrong the page says what: wrong user name or password, server not reachable, certificate refused, mailbox missing, folder not usable. What you typed is saved, but reading stays switched off until a test works.
 
 The connection is **always encrypted**: port 993 uses TLS from the start, port 143 must upgrade with STARTTLS or the connection is refused. There is no plain option. The password is stored encrypted and never shown again; leave the field empty on later saves to keep it.
 
-Email only works while the kitty worker is running (the default, see `FAMOS_ROLES`).
+Email only works while the FamilyOS worker is running (the default, see `FAMOS_ROLES`).
 
 ## Allow senders
 
@@ -35,11 +35,11 @@ Mail from an address you have not allowed stays untouched in the mailbox. The pa
 
 ### A note on forged senders
 
-Anyone can write any address in the From line. If your mailbox provider adds an `Authentication-Results` header (most do) and it says SPF or DKIM **failed**, kitty refuses the message and counts it under "messages refused". It stays in the mailbox. Mail that merely arrives without such a header is accepted when the sender is on your list.
+Anyone can write any address in the From line. If your mailbox provider adds an `Authentication-Results` header (most do) and it says SPF or DKIM **failed**, FamilyOS refuses the message and counts it under "messages refused". It stays in the mailbox. Mail that merely arrives without such a header is accepted when the sender is on your list.
 
 ## Forwarding from Gmail, Outlook and school portals
 
-Forward to the family mailbox. Which address kitty sees as the sender depends on how you forward:
+Forward to the family mailbox. Which address FamilyOS sees as the sender depends on how you forward:
 
 - **A filter that forwards the mail as it is** (Gmail: Settings → Filters and blocked addresses → forward to; first confirm the forwarding address). The sender stays the school, but the forwarding server's address often fails SPF at the family mailbox, which then gets refused. If you see mail counted as refused, forward by the next method.
 - **Forward by hand** with the normal "Forward" button, or use an Outlook rule that forwards to the family mailbox. The mail is then sent from your own account, so the sender is you: add your own address as an allowed sender. Do not use "Forward as attachment": the original is inside an attachment that is not read.
@@ -51,8 +51,8 @@ Forwarded text is read from the message body. Attachments are kept.
 
 Read and kept:
 
-- the subject (as the title) and the **plain text** of the message. If a message has only HTML, kitty converts it to text on the server: tags are dropped, line breaks and lists are kept, and links are written out as text next to what they say;
-- attachments that really are PDFs, pictures, audio or plain text files, at most 6 per mail and 25 MB together (Quick add's limits). Pictures lose their location data like any other photo. kitty looks at the first bytes of each file, so a file called `invoice.pdf` that is not a PDF is skipped. Pictures that are part of the mail's layout (logos, signatures) are skipped too.
+- the subject (as the title) and the **plain text** of the message. If a message has only HTML, FamilyOS converts it to text on the server: tags are dropped, line breaks and lists are kept, and links are written out as text next to what they say;
+- attachments that really are PDFs, pictures, audio or plain text files, at most 6 per mail and 25 MB together (Quick add's limits). Pictures lose their location data like any other photo. FamilyOS looks at the first bytes of each file, so a file called `invoice.pdf` that is not a PDF is skipped. Pictures that are part of the mail's layout (logos, signatures) are skipped too.
 
 Never done:
 
@@ -66,7 +66,7 @@ Never done:
 
 - A check runs every 5 minutes (change it under **Check every (minutes)**, 2 or more). **Check now** asks the worker to look immediately.
 - Only unread mail is looked at. If you open a message in a mail app before the check, it is not picked up. At most 40 messages are handled per check; the rest wait for the next one. A message larger than 40 MB is refused.
-- A mail from an allowed sender becomes a Quick add item, then moves to the **kitty** folder. The mailbox is therefore your own record of what was taken. Mail that was refused or from unknown senders stays where it is.
+- A mail from an allowed sender becomes a Quick add item, then moves to the **FamilyOS** folder. The mailbox is therefore your own record of what was taken. Mail that was refused or from unknown senders stays where it is.
 - The same message is never added twice, even if the mail server delivers it again or you move it back.
 - If a message cannot be added (for example the daily upload limit is reached or Quick add is off), it stays where it is, the page says how many could not be added and will be tried again, and the next check retries them. One failing message never blocks the others.
 - Under **Status** you see whether it is working, the last check, how many mails were added so far, and any problem with the connection.

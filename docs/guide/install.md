@@ -1,6 +1,6 @@
 # Install
 
-kitty runs as one Docker container. A Raspberry Pi 4 is enough.
+FamilyOS runs as one Docker container. A Raspberry Pi 4 is enough.
 
 ## Start it
 
@@ -40,7 +40,7 @@ Settings that are not in the app are environment variables. The table is in the 
 
 Open **Settings → Family → Members** and add each person with a role. **Admin** can do everything, **Member** is for adults, **Supervised** is for children and anyone whose changes should be checked, **Guest** can only look. Who can do what, how people sign in and how to set up the kitchen tablet is on [Family members, roles and devices](members.md).
 
-## Choose what kitty does
+## Choose what FamilyOS does
 
 A new family starts with the calendar, lists, Quick add, the assistant, the board, chores, records, and photos & weather. **Settings → Family → Extensions** installs the others (the kitchen, pets, vehicles, home) and switches any of them off for everyone. See [Extensions](extensions.md).
 
@@ -50,4 +50,18 @@ A new family starts with the calendar, lists, Quick add, the assistant, the boar
 git pull && docker compose up -d --build
 ```
 
-kitty writes a backup before any update that changes the database, and keeps people signed in.
+FamilyOS writes a backup before any update that changes the database, and keeps people signed in.
+
+## Brand the instance
+
+Operators who run FamilyOS under their own name stamp a brand into the image
+at build time; the source stays generic. Each brand is a packet in
+`brands/<slug>/brand.json` (`name`, `letter`, optional icon colors); see
+`brands/README.md`. Build with:
+
+```bash
+docker compose build --build-arg BRAND=<slug> && docker compose up -d
+```
+
+The stamp sets the app name in every user-facing string, the web manifest and
+the page title, and replaces the logo with the brand's letter tile.

@@ -423,7 +423,7 @@ describe('validation', () => {
 	it('refuses a bad manifest and an incompatible app version', () => {
 		expect(errorsOf(pack((p) => (p.manifest.id = '../evil')))[0]).toContain('Invalid manifest (id');
 		expect(errorsOf(pack((p) => (p.manifest.famos = '>=9.0.0')))).toContain(
-			'The pack is made for kitty >=9.0.0, this is 0.1.0',
+			'The pack is made for FamilyOS >=9.0.0, this is 0.1.0',
 		);
 		expect(validateThemePack('nope').ok).toBe(false);
 	});

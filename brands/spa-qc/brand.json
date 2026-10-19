@@ -1,0 +1,9 @@
+{
+	"name": "Ongles Spa QC",
+	"letter": "O",
+	"icon": {
+		"tile": "#7a2d4e",
+		"ink": "#f7eef2",
+		"radius": 0.24
+	}
+}

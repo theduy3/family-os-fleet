@@ -177,7 +177,7 @@ async function serveCommand() {
 			(info) =>
 				logger.info(
 					{ port: info.port, version: APP_VERSION, baseURL: config.baseURL },
-					'kitty listening',
+					'FamilyOS listening',
 				),
 		);
 		// Node closes an idle keep-alive connection after 5 s; a client (or a reverse proxy) that
@@ -341,7 +341,10 @@ async function announceSetup({ kernel, config, logger }: Runtime) {
 		.executeTakeFirst();
 	if (member) return;
 	const url = `${config.baseURL}/setup?code=${encodeURIComponent(config.setupCode)}`;
-	logger.info({ url }, 'Open this address to set up kitty (the code is also in data/setup-code)');
+	logger.info(
+		{ url },
+		'Open this address to set up FamilyOS (the code is also in data/setup-code)',
+	);
 }
 
 function generationConfig(): Config {
@@ -437,7 +440,7 @@ async function extensionsCommand(
 				}
 				console.log(
 					changed.size > 0
-						? `Installed ${[...changed].join(', ')}. Restart kitty to load them.`
+						? `Installed ${[...changed].join(', ')}. Restart FamilyOS to load them.`
 						: 'Nothing to install.',
 				);
 				return;
@@ -446,7 +449,7 @@ async function extensionsCommand(
 				const [id] = ids;
 				if (!id || ids.length > 1) throw new Error('Usage: famos extensions uninstall <id>');
 				await run('core.uninstallExtension', { extensionId: id });
-				console.log(`Uninstalled ${id}; its data is kept. Restart kitty to apply.`);
+				console.log(`Uninstalled ${id}; its data is kept. Restart FamilyOS to apply.`);
 				return;
 			}
 			case 'purge': {
@@ -460,7 +463,7 @@ async function extensionsCommand(
 				});
 				const preview = await previewPurge(runtime.handle.db, target, runtime.config.filesDir);
 				console.log(
-					`This removes everything ${id} stored, for good: ${preview.tables.length} table(s) (${target.tablePrefix}…), ${preview.files} file(s), and what kitty keeps about it (its jobs, drafts, notifications, permissions and settings). A backup is written first.`,
+					`This removes everything ${id} stored, for good: ${preview.tables.length} table(s) (${target.tablePrefix}…), ${preview.files} file(s), and what FamilyOS keeps about it (its jobs, drafts, notifications, permissions and settings). A backup is written first.`,
 				);
 				if (!flags.yes) {
 					if (!process.stdin.isTTY)
@@ -541,7 +544,7 @@ async function main() {
 				askPassphrase: () => askSecret('Backup passphrase: '),
 			});
 			console.log(
-				`Restored backup from ${manifest.createdAt} (kitty ${manifest.appVersion}). Previous data was kept as *.pre-restore-*.`,
+				`Restored backup from ${manifest.createdAt} (FamilyOS ${manifest.appVersion}). Previous data was kept as *.pre-restore-*.`,
 			);
 			return;
 		}

@@ -49,7 +49,7 @@ export function purgeTarget(id: string, context: PurgeContext): PurgeTarget {
 	// What the last start loaded runs until the next one, in every process of that server (a
 	// worker too), so only a start without it shows that nothing uses its tables any more.
 	if (context.loaded.includes(id) || context.state?.loaded?.includes(id))
-		throw new Error(`${id} is still running. Restart kitty first so it stops using ${id}`);
+		throw new Error(`${id} is still running. Restart FamilyOS first so it stops using ${id}`);
 	const known = context.state?.known[id];
 	if (!known)
 		throw new Error(`${id} never ran on this server, so there is no data of it to remove`);

@@ -224,7 +224,7 @@ const isHtml = (response: Response) =>
  * shown, even when the payload cannot be read.
  */
 self.addEventListener('push', (event) => {
-	let title = 'kitty';
+	let title = 'FamilyOS';
 	let body: string | undefined;
 	let tag: string | undefined;
 	let url = '/notifications';

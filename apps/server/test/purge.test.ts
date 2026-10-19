@@ -208,7 +208,7 @@ describe('purging an uninstalled extension', () => {
 				loaded: [],
 				packages: second.selection.packages.list(),
 			}),
-		).toThrow('pets is still running. Restart kitty first so it stops using pets');
+		).toThrow('pets is still running. Restart FamilyOS first so it stops using pets');
 		await stop(second.runtime);
 
 		const third = await start(dataDir);
@@ -378,7 +378,7 @@ describe('what may not be purged', () => {
 				...base,
 				state: { ...base.state, loaded: ['pets', 'records'] },
 			}),
-		).toThrow(/Restart kitty first so it stops using pets/);
+		).toThrow(/Restart FamilyOS first so it stops using pets/);
 		// The last start ran without it.
 		expect(purgeTarget('pets', { ...base, state: { ...base.state, loaded: ['records'] } })).toEqual(
 			{ id: 'pets', tablePrefix: 'pets_' },

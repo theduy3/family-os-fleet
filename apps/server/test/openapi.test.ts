@@ -8,7 +8,7 @@ const extensions = await discoverSourceExtensions();
 
 const doc = {
 	openapi: '3.1.0',
-	info: { title: 'kitty API', version: 'v1' },
+	info: { title: 'FamilyOS API', version: 'v1' },
 	components: { securitySchemes: { session: { type: 'apiKey' } } },
 	paths: {
 		'/api/v1/core/members': { get: {} },
@@ -41,7 +41,7 @@ describe('splitting the OpenAPI document', () => {
 			'/api/v1/calendar/occurrences',
 			'/api/v1/actions/calendar.addEvent',
 		]);
-		expect(calendar?.info.title).toBe('kitty API: calendar');
+		expect(calendar?.info.title).toBe('FamilyOS API: calendar');
 		expect(calendar?.components).toEqual(doc.components);
 		// An extension without routes still gets a document, so its types always exist.
 		expect(parts.get('lists')?.paths).toEqual({});

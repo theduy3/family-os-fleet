@@ -278,7 +278,7 @@ function mountDisplayRoutes(
 		method: 'get',
 		path: '/api/v1/core/devices/address',
 		operationId: 'core.getFamilyAddress',
-		summary: 'The address the family reaches kitty at, when the admin has set one',
+		summary: 'The address the family reaches FamilyOS at, when the admin has set one',
 		tags: ['core'],
 		responses: {
 			200: {

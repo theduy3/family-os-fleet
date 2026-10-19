@@ -580,7 +580,7 @@ export class TodayData {
 			const sources = this.#noteSources;
 			void app.offline();
 			untrack(() => void this.#loadNotes(sources));
-			// What it says changes outside kitty too (someone comes home): read it again now and then.
+			// What it says changes outside FamilyOS too (someone comes home): read it again now and then.
 			const every = notesRefreshMs(sources);
 			const timer =
 				every === null ? undefined : setInterval(() => void this.#loadNotes(sources), every);

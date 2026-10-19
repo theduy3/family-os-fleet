@@ -26,7 +26,7 @@ function hostOf(url: string): string {
 }
 
 /**
- * The address to show for opening kitty on another device. The admin's own address is used
+ * The address to show for opening FamilyOS on another device. The admin's own address is used
  * unless it is a loopback one; then the family address the server was told about (when it is not
  * loopback itself) takes its place, and without one no address is offered.
  */
