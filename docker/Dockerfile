@@ -39,6 +39,10 @@ COPY extensions/records/package.json extensions/records/
 COPY extensions/vehicles/package.json extensions/vehicles/
 RUN pnpm install --frozen-lockfile
 COPY . .
+# Optional brand: brands/<slug>/ stamps its name and letter-tile icons over the
+# generic FamilyOS strings and logo. No BRAND (or BRAND="") keeps the default.
+ARG BRAND=""
+RUN if [ -n "$BRAND" ]; then node scripts/brand-stamp.mjs "$BRAND"; fi
 # The web app, the server, and every extension package gathered into dist/extensions.
 RUN pnpm --filter @famos/web build && pnpm --filter @famos/server build \
   && pnpm --filter "./extensions/*" build && node scripts/collect-extensions.mjs

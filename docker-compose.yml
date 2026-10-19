@@ -4,6 +4,9 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      args:
+        # Optional instance brand: docker compose build --build-arg BRAND=spa-qc
+        BRAND: ${BRAND:-}
     image: familyos:local
     ports:
       - "3000:3000"

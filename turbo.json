@@ -1,6 +1,7 @@
 {
 	"$schema": "https://turborepo.com/schema.json",
 	"globalDependencies": ["tsconfig.base.json", ".nvmrc"],
+	"globalPassThroughEnv": ["BRAND", "FAMOS_BRAND_ROOT"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build", "gen", "@famos/server#gen"],
