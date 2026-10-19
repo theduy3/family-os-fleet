@@ -1,0 +1,9 @@
+{
+	"name": "Sans Souci",
+	"letter": "S",
+	"icon": {
+		"tile": "#3f5a2a",
+		"ink": "#f0f6e9",
+		"radius": 0.24
+	}
+}
