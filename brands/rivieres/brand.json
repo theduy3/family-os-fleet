@@ -1,0 +1,9 @@
+{
+	"name": "Ongles Rivieres",
+	"letter": "R",
+	"icon": {
+		"tile": "#6b3a1f",
+		"ink": "#f8f0e8",
+		"radius": 0.24
+	}
+}

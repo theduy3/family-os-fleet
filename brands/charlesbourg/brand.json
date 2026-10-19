@@ -1,0 +1,9 @@
+{
+	"name": "Ongles Charlesbourg",
+	"letter": "C",
+	"icon": {
+		"tile": "#26456b",
+		"ink": "#edf2f8",
+		"radius": 0.24
+	}
+}

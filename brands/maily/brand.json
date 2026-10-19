@@ -1,0 +1,9 @@
+{
+	"name": "Ongles Maily",
+	"letter": "M",
+	"icon": {
+		"tile": "#1f6f6b",
+		"ink": "#eef7f4",
+		"radius": 0.24
+	}
+}

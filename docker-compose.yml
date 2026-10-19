@@ -23,6 +23,70 @@ services:
       # FAMOS_AI_MODEL: google/gemini-2.5-flash
     restart: unless-stopped
 
+  famos-maily:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        BRAND: maily
+    image: familyos:maily
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - famos-maily-data:/data
+    environment:
+      FAMOS_BASE_URL: https://dashboard.onglesmaily.com
+      TZ: ${TZ:-UTC}
+    restart: unless-stopped
+
+  famos-charlesbourg:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        BRAND: charlesbourg
+    image: familyos:charlesbourg
+    ports:
+      - "127.0.0.1:3002:3000"
+    volumes:
+      - famos-charlesbourg-data:/data
+    environment:
+      FAMOS_BASE_URL: https://dashboard.onglescharlesbourg.com
+      TZ: ${TZ:-UTC}
+    restart: unless-stopped
+
+  famos-rivieres:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        BRAND: rivieres
+    image: familyos:rivieres
+    ports:
+      - "127.0.0.1:3003:3000"
+    volumes:
+      - famos-rivieres-data:/data
+    environment:
+      FAMOS_BASE_URL: https://dashboard.onglesrivieres.com
+      TZ: ${TZ:-UTC}
+    restart: unless-stopped
+
+  famos-sanssouci:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        BRAND: sanssouci
+    image: familyos:sanssouci
+    ports:
+      - "127.0.0.1:3004:3000"
+    volumes:
+      - famos-sanssouci-data:/data
+    environment:
+      FAMOS_BASE_URL: https://dashboard.onglessanssouci.com
+      TZ: ${TZ:-UTC}
+    restart: unless-stopped
+
   # Optional local AI: `docker compose --profile ollama up -d`
   ollama:
     image: ollama/ollama:latest
@@ -33,4 +97,8 @@ services:
 
 volumes:
   famos-data:
+  famos-maily-data:
+  famos-charlesbourg-data:
+  famos-rivieres-data:
+  famos-sanssouci-data:
   ollama-data:
